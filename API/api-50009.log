@@ -1,6 +1,0 @@
-
-> start
-> dotnet run --project UCare.Api.csproj --urls http://127.0.0.1:50009
-
-Using launch settings from Properties\launchSettings.json...
-Building...

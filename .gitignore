@@ -1,0 +1,30 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+*.err.log
+*.job.log
+*.npm.log
+*.npm.err.log
+
+# .NET build outputs
+**/bin/
+**/obj/
+
+# Angular / Node generated outputs
+**/dist/
+**/.angular/
+**/coverage/
+**/playwright-report/
+**/test-results/
+
+# Local screenshots / temporary design artifacts
+**/tmp-*.png
+**/tmp-*.jpg
+**/tmp-*.jpeg
+
+# Environment-specific files
+*.user
+*.suo
