@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UCare Adult Day Intake</title>
+  <link rel="stylesheet" href="visualization.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">UC</div><div><h1>UCare</h1><small>Adult Day Visualization</small></div></div>
+      <div class="nav-group"><div class="nav-title">Views</div><a class="nav-item active" href="#template"><span>Template</span><span>Preset</span></a><a class="nav-item" href="#customization"><span>Customization</span><span>Edit</span></a><a class="nav-item" href="#runtime"><span>Runtime</span><span>Live case</span></a></div>
+      <div class="nav-group"><div class="nav-title">Other Types</div><a class="nav-item" href="index.html"><span>Index</span><span>Back</span></a><a class="nav-item" href="adult-day-memory.html"><span>Adult Day + Memory</span><span>Next</span></a></div>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <div class="context"><span class="context-pill"><strong>Facility</strong> SUN-01 Sunrise Trenton Adult Day</span><span class="context-pill"><strong>Program</strong> Adult Day Social + Medical</span></div>
+        <div class="top-actions"><a class="button" href="index.html">All Visualizations</a><button class="button primary">Create Referral</button></div>
+      </div>
+      <div class="page">
+        <div class="page-head"><div><h2>Adult Day Intake</h2><p>Compact template-first intake with walk-in support, caregiver capture, diet/medication readiness, and transportation review.</p></div></div>
+        <div class="summary-strip">
+          <div class="metric"><label>Active Sources</label><strong>5</strong></div>
+          <div class="metric"><label>Blocking Evidence</label><strong>6</strong></div>
+          <div class="metric"><label>Avg First Save</label><strong>3m 40s</strong></div>
+          <div class="metric"><label>Walk-in Ready</label><strong>Yes</strong></div>
+          <div class="metric"><label>Waitlist Mode</label><strong>Facility shared</strong></div>
+          <div class="metric"><label>AI Assist</label><strong>Enabled</strong></div>
+        </div>
+
+        <section class="section" id="template">
+          <div class="section-head"><div class="section-title"><h3>Template</h3><span>Server template library for Adult Day</span></div><small>Server presets → import to facility draft → compare</small></div>
+          <div class="section-body stack">
+            <div class="grid-3">
+              <div class="card"><h4>1. Server library</h4><p>UCare stores multiple adult day templates on the server. Facility users select one; they do not edit the server copy directly.</p></div>
+              <div class="card"><h4>2. Import target</h4><p>Import target is `SUN-01 / Adult Day Social + Medical`. Import creates local draft `SUN-01-INT-AD-0007` owned by this facility.</p></div>
+              <div class="card"><h4>3. Next step</h4><p>Customization edits the imported facility draft. Runtime reads the published facility version, not the raw server preset.</p></div>
+            </div>
+            <div class="hero hero-grid">
+              <div>
+                <div class="kicker">Server Template Chosen</div>
+                <h3 class="tight">Adult Day Intake - Standard Community Model</h3>
+                <p>Optimized for family, clinic, hospital, and walk-in referrals. Includes transport, diet, medication, emergency contact, and caregiver readiness controls.</p>
+                <div class="pill-row" style="margin-top:10px">
+                  <span class="chip"><strong>Facility type</strong> Adult Day Center</span>
+                  <span class="chip"><strong>Program type</strong> Day Services</span>
+                  <span class="chip"><strong>Version</strong> v3.2</span>
+                  <span class="chip"><strong>Protection</strong> 11 preset rules</span>
+                </div>
+              </div>
+              <div class="card">
+                <h4>Imported draft result</h4>
+                <div class="list">
+                  <div class="list-row"><div><strong>Local draft id</strong><p class="tight small muted">SUN-01-INT-AD-0007</p></div><div><strong>D-7</strong></div><div><span class="status info">Draft</span></div><div class="small muted">Facility-owned</div></div>
+                  <div class="list-row"><div><strong>Imported sources</strong><p class="tight small muted">Family, physician, hospital, web, walk-in</p></div><div><strong>5</strong></div><div><span class="status ok">Ready</span></div><div class="small muted">Editable locally</div></div>
+                  <div class="list-row"><div><strong>Protected preset rules</strong><p class="tight small muted">Decision gates and transport fallback policy</p></div><div><strong>11</strong></div><div><span class="status warn">Override-controlled</span></div><div class="small muted">Acknowledge to replace</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="card"><h4>Included stage chain</h4><p>New Referral → Screening → Evidence Collection → Transportation Review → Eligibility Decision → Admission Ready → Enrolled</p></div>
+              <div class="card"><h4>AI defaults</h4><p>Extract medication list from referral packet, summarize diet restrictions, flag likely transport mismatch, detect duplicate by name + DOB + caregiver phone.</p></div>
+              <div class="card"><h4>Recommended for</h4><p>Programs with front desk intake, family-led onboarding, and mixed social / medical day participation.</p></div>
+            </div>
+            <table class="table">
+              <thead><tr><th>Comparable preset</th><th>Best for</th><th>Extra controls</th><th>Tradeoff</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Adult Day Minimal Quick Start</strong></td><td>New sites, low volume</td><td>4 sources, 8 evidence rules</td><td>Weaker transport governance</td></tr>
+                <tr><td><strong>Adult Day Memory Variant</strong></td><td>Cognitive supervision</td><td>Wandering, burden, POA, safety review</td><td>Longer first completion time</td></tr>
+                <tr><td><strong>Medical Day High-Compliance</strong></td><td>Nursing-heavy programs</td><td>More medication and physician gates</td><td>Higher intake friction</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" id="customization">
+          <div class="section-head"><div class="section-title"><h3>Customization</h3><span>Editing imported SUN-01 facility draft</span></div><small>Same surface for server-template customization and later facility edits</small></div>
+          <div class="section-body">
+            <div class="step-row">
+              <span class="step-pill">1 Profile</span><span class="step-pill">2 Sources</span><span class="step-pill active">3 Evidence</span><span class="step-pill">4 Movement</span><span class="step-pill">5 Publish</span>
+            </div>
+            <div class="grid-2">
+              <div class="stack">
+                <div class="card">
+                  <div class="form-grid">
+                    <div class="field"><label>Template</label><div class="value">Adult Day Intake - Standard Community Model</div></div>
+                    <div class="field"><label>First-contact mode</label><div class="value">Referral-first</div></div>
+                    <div class="field"><label>Walk-in support</label><div class="value">Enabled - front desk minimum fields</div></div>
+                    <div class="field"><label>Waitlist policy</label><div class="value">Shared by facility</div></div>
+                  </div>
+                </div>
+                <table class="table">
+                  <thead><tr><th>Evidence rule</th><th>Stage</th><th>Satisfaction</th><th>Effect</th><th>Reviewer</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Emergency contact + caregiver</strong><div class="small muted">Field set + relationship validation</div></td><td>Screening</td><td>Field-only</td><td><span class="status ok">Blocks admit</span></td><td>Intake coordinator</td></tr>
+                    <tr><td><strong>Medication list</strong><div class="small muted">Upload or nurse-entered structured fields</div></td><td>Evidence</td><td>Field-or-document</td><td><span class="status warn">Warns if social-only</span></td><td>Nurse reviewer</td></tr>
+                    <tr><td><strong>Diet / allergy restrictions</strong><div class="small muted">Required before trial visit confirmation</div></td><td>Evidence</td><td>Field-only</td><td><span class="status ok">Blocks trial</span></td><td>Program nurse</td></tr>
+                    <tr><td><strong>Transportation pickup instructions</strong><div class="small muted">Only when transport needed = yes</div></td><td>Transport</td><td>Conditional field-only</td><td><span class="status ok">Blocks enrollment</span></td><td>Dispatch lead</td></tr>
+                    <tr><td><strong>Payer / payment readiness</strong><div class="small muted">Private pay, waiver, or county contract</div></td><td>Decision</td><td>Field-and-document</td><td><span class="status ok">Blocks admit</span></td><td>Finance intake</td></tr>
+                  </tbody>
+                </table>
+                <div class="ai-panel">
+                  <h4>AI assistance on customization</h4>
+                  <ul>
+                    <li>Recommends making medication list warning-only for social-only day participants.</li>
+                    <li>Flags that transport pickup notes are missing Spanish language prompt despite 31% bilingual referrals.</li>
+                    <li>Suggests moving diet/allergy to first-contact mandatory for hospital discharge source only.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="stack">
+                <div class="card">
+                  <h4>Source matrix</h4>
+                  <table class="table">
+                    <thead><tr><th>Source</th><th>Owner</th><th>Min create</th><th>SLA</th></tr></thead>
+                    <tbody>
+                      <tr><td>Family inquiry</td><td>Front desk</td><td>Name, DOB, phone, program</td><td>2h</td></tr>
+                      <tr><td>Walk-in</td><td>Front desk</td><td>Name, DOB, caregiver phone</td><td>30m</td></tr>
+                      <tr><td>Physician / clinic</td><td>Intake RN</td><td>Name, DOB, diagnosis summary</td><td>4h</td></tr>
+                      <tr><td>Hospital discharge</td><td>Nurse reviewer</td><td>Name, DOB, packet, start date</td><td>2h</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="card">
+                  <h4>Blockers remaining</h4>
+                  <div class="timeline">
+                    <div class="timeline-row"><span class="timeline-mark warn"></span><div><strong>Publish blocker</strong><div class="small muted">Transport review stage has no fallback queue after 6:00 PM.</div></div><span class="status risk">1</span></div>
+                    <div class="timeline-row"><span class="timeline-mark warn"></span><div><strong>Warning</strong><div class="small muted">Only one denial reason mapped for county-funded referrals.</div></div><span class="status warn">2</span></div>
+                    <div class="timeline-row"><span class="timeline-mark done"></span><div><strong>Ready</strong><div class="small muted">Walk-in first-contact field set validated.</div></div><span class="status ok">Done</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="runtime">
+          <div class="section-head"><div class="section-title"><h3>Runtime Use</h3><span>Live intake case workspace</span></div><small>Referral case AD-26-0841</small></div>
+          <div class="section-body">
+            <div class="grid-2">
+              <div class="stack">
+                <div class="card">
+                  <div class="kicker">Applicant</div>
+                  <h4 style="margin-top:4px">Eleanor Bishop, 74</h4>
+                  <p>Source: Hospital discharge · Requested program: Adult Day Medical · Requested start: July 29, 2026 · Caregiver: Lisa Bishop (daughter)</p>
+                  <div class="pill-row" style="margin-top:8px">
+                    <span class="status info">Screening complete</span>
+                    <span class="status warn">1 missing evidence</span>
+                    <span class="status ok">Transport eligible</span>
+                    <span class="status violet">Owner: Karen Douglas, RN</span>
+                  </div>
+                </div>
+                <table class="table">
+                  <thead><tr><th>Section</th><th>Status</th><th>Data</th><th>Rule result</th></tr></thead>
+                  <tbody>
+                    <tr><td>Identity</td><td><span class="status ok">Complete</span></td><td>Legal name, DOB, phone, address</td><td>Passed</td></tr>
+                    <tr><td>Caregiver / emergency</td><td><span class="status ok">Complete</span></td><td>Daughter, POA pending, backup son on file</td><td>Passed</td></tr>
+                    <tr><td>Medication</td><td><span class="status warn">Review</span></td><td>8 meds extracted from discharge packet</td><td>Nurse review required</td></tr>
+                    <tr><td>Diet / allergy</td><td><span class="status risk">Missing</span></td><td>No food allergy confirmation</td><td>Blocks trial attendance</td></tr>
+                    <tr><td>Transport</td><td><span class="status ok">Ready</span></td><td>Lift assist no, walker yes, pickup 7:25 AM</td><td>Passed</td></tr>
+                    <tr><td>Payer</td><td><span class="status ok">Ready</span></td><td>Mercer County ADS waiver verified</td><td>Passed</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="stack">
+                <div class="ai-panel">
+                  <h4>AI runtime assist</h4>
+                  <ul>
+                    <li>Summarized discharge packet and extracted medication list with 94% confidence.</li>
+                    <li>Detected likely pureed diet note in hospital paperwork but diet field remains unconfirmed.</li>
+                    <li>Suggested next action: call caregiver to confirm allergy/diet details before trial visit slot is released.</li>
+                  </ul>
+                </div>
+                <div class="card">
+                  <h4>Stage timeline</h4>
+                  <div class="timeline">
+                    <div class="timeline-row"><span class="timeline-mark done"></span><div><strong>New referral</strong><div class="small muted">Received Jul 27, 2026 08:14 AM</div></div><span class="status ok">Done</span></div>
+                    <div class="timeline-row"><span class="timeline-mark done"></span><div><strong>Screening</strong><div class="small muted">Packet and caregiver call completed</div></div><span class="status ok">Done</span></div>
+                    <div class="timeline-row"><span class="timeline-mark active"></span><div><strong>Evidence collection</strong><div class="small muted">Diet / allergy field unresolved</div></div><span class="status warn">Open</span></div>
+                    <div class="timeline-row"><span class="timeline-mark"></span><div><strong>Transport review</strong><div class="small muted">Queued once evidence completes</div></div><span class="status info">Queued</span></div>
+                    <div class="timeline-row"><span class="timeline-mark"></span><div><strong>Admission ready</strong><div class="small muted">Target Jul 28, 2026 3:00 PM</div></div><span class="status">Pending</span></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <h4>Next actions</h4>
+                  <div class="pill-row">
+                    <span class="chip"><strong>Call caregiver</strong> 9:30 AM</span>
+                    <span class="chip"><strong>Review meds</strong> Nurse queue</span>
+                    <span class="chip"><strong>Hold trial slot</strong> 24h</span>
+                  </div>
+                  <p class="footer-note">Runtime form uses the same configured field sets and evidence logic authored in the customization workspace.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

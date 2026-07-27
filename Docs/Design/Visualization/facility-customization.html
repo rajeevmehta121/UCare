@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UCare Facility Draft Editor</title>
+  <link rel="stylesheet" href="visualization.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">UC</div><div><h1>UCare</h1><small>Facility Draft Editor</small></div></div>
+      <div class="nav-group">
+        <div class="nav-title">Flow</div>
+        <a class="nav-item" href="template-import.html"><span>2. Import to Facility</span><span>Prev</span></a>
+        <a class="nav-item active" href="facility-customization.html"><span>3. Facility Draft Editor</span><span>Local</span></a>
+        <a class="nav-item" href="runtime-forms.html"><span>4. Runtime Forms</span><span>Next</span></a>
+      </div>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <div class="context">
+          <span class="context-pill"><strong>Ownership</strong> Facility Draft</span>
+          <span class="context-pill"><strong>User Job</strong> Edit one step at a time</span>
+        </div>
+      </div>
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h2>Facility Draft Editor</h2>
+            <p>Center canvas handles one active step. Drawer holds AI, lineage, and publish blockers.</p>
+          </div>
+        </div>
+
+        <div class="workflow-shell">
+          <div class="rail">
+            <div class="rail-panel">
+              <div class="panel-head"><h4>Workflow Steps</h4><small class="muted">Draft SUN-01-INT-AD-0007</small></div>
+              <div class="panel-body">
+                <div class="picker-list">
+                  <div class="picker-item"><h5>1. Profile</h5><p>Program scope, first-contact mode, waitlist</p></div>
+                  <div class="picker-item"><h5>2. Sources</h5><p>Owners, minimum create fields, SLA</p></div>
+                  <div class="picker-item active"><h5>3. Evidence</h5><p>Current task</p></div>
+                  <div class="picker-item"><h5>4. Movement</h5><p>Stage gates and decision flow</p></div>
+                  <div class="picker-item"><h5>5. Publish</h5><p>Validate and release</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas">
+            <div class="canvas-panel">
+              <div class="panel-head"><h4>Evidence Step</h4><small class="muted">Edit local draft only</small></div>
+              <div class="panel-body">
+                <div class="workflow-steps">
+                  <span class="workflow-step">Profile</span>
+                  <span class="workflow-step">Sources</span>
+                  <span class="workflow-step active">Evidence</span>
+                  <span class="workflow-step">Movement</span>
+                  <span class="workflow-step">Publish</span>
+                </div>
+
+                <div class="task-card">
+                  <div class="kicker">Active task</div>
+                  <h4>Review evidence rules for hospital-discharge adult day intake</h4>
+                  <p class="small muted">Focus only on the rules being edited now. Secondary lineage and AI suggestions stay in the drawer.</p>
+                  <div class="inline-metrics">
+                    <span class="mini-stat"><strong>12</strong> evidence rules</span>
+                    <span class="mini-stat"><strong>3</strong> local overrides</span>
+                    <span class="mini-stat"><strong>1</strong> blocker</span>
+                  </div>
+                </div>
+
+                <div class="task-card">
+                  <h4>Current editable rules</h4>
+                  <table class="table">
+                    <thead><tr><th>Rule</th><th>Local setting</th><th>Effect</th><th>Action</th></tr></thead>
+                    <tbody>
+                      <tr><td>Medication list</td><td>Warning only for social-only participants</td><td><span class="status info">Local override</span></td><td>Edit</td></tr>
+                      <tr><td>Diet / allergy</td><td>Earlier requirement for hospital discharge</td><td><span class="status info">Local override</span></td><td>Edit</td></tr>
+                      <tr><td>Transport pickup instructions</td><td>Bilingual prompt added</td><td><span class="status info">Local enhancement</span></td><td>Edit</td></tr>
+                      <tr><td>Payer readiness</td><td>Inherited from server template</td><td><span class="status ok">Inherited</span></td><td>View</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="subsection">
+                    <div class="action-row">
+                      <button class="button primary">Save Evidence Step</button>
+                      <button class="button">Next: Movement</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="drawer">
+            <div class="drawer-panel">
+              <div class="panel-head"><h4>Detail Drawer</h4><small class="muted">Secondary only</small></div>
+              <div class="panel-body">
+                <div class="card">
+                  <h4>Template lineage</h4>
+                  <p class="small muted">Based on Adult Day - Standard Community v3.2. Local draft diverges in 3 evidence rules and 1 source rule.</p>
+                </div>
+                <div class="ai-panel">
+                  <h4>AI editing assist</h4>
+                  <ul>
+                    <li>Suggests moving diet/allergy to first-contact for hospital sources only.</li>
+                    <li>Warns if local override weakens a protected safety behavior.</li>
+                    <li>Recommends separate denial reasons for county-funded mismatch.</li>
+                  </ul>
+                </div>
+                <div class="card">
+                  <h4>Publish blocker</h4>
+                  <p class="small muted">Transport review stage has no fallback queue after 6:00 PM because the local draft changed routing. This is not blocking the Evidence step save, only publish.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

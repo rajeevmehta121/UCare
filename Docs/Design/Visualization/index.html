@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UCare Intake Visualization Pack</title>
+  <link rel="stylesheet" href="visualization.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">UC</div>
+        <div>
+          <h1>UCare</h1>
+          <small>Intake Visualization Pack</small>
+        </div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-title">Design Set</div>
+        <div class="nav-item active"><span>Visualization Index</span><span>6 models</span></div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-title">Facility Types</div>
+        <a class="nav-item" href="adult-day.html"><span>Adult Day</span><span>ADT</span></a>
+        <a class="nav-item" href="adult-day-memory.html"><span>Adult Day + Memory</span><span>ADM</span></a>
+        <a class="nav-item" href="home-care.html"><span>Home Care</span><span>HCS</span></a>
+        <a class="nav-item" href="idd-hcbs.html"><span>IDD / HCBS</span><span>IDD</span></a>
+        <a class="nav-item" href="aba.html"><span>ABA</span><span>ABA</span></a>
+        <a class="nav-item" href="assisted-living-memory.html"><span>Assisted Living / Memory</span><span>ALM</span></a>
+      </div>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <div class="context">
+          <span class="context-pill"><strong>Scope</strong> Static HTML exploration</span>
+          <span class="context-pill"><strong>Date</strong> July 27, 2026</span>
+        </div>
+        <div class="top-actions">
+          <a class="button" href="../INTAKE_CONFIGURATION_DETAILED_REQUIREMENTS.md">Requirement</a>
+        </div>
+      </div>
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h2>Intake UI Visualization Pack</h2>
+            <p>Each page shows one facility type with three compact views: server template library, facility-owned customization after import, and runtime intake usage.</p>
+          </div>
+        </div>
+        <div class="summary-strip">
+          <div class="metric"><label>Facility Types</label><strong>6</strong></div>
+          <div class="metric"><label>Views Per Type</label><strong>3</strong></div>
+          <div class="metric"><label>Design Goal</label><strong>Compact ERP</strong></div>
+          <div class="metric"><label>Data Style</label><strong>Realistic seeded</strong></div>
+          <div class="metric"><label>Runtime Focus</label><strong>Queues + forms</strong></div>
+          <div class="metric"><label>Authoring Focus</label><strong>Server template import</strong></div>
+        </div>
+        <section class="section">
+          <div class="section-head">
+            <div class="section-title">
+              <h3>Facility Type Pages</h3>
+              <span>Open each file directly in browser</span>
+            </div>
+          </div>
+          <div class="section-body">
+            <div class="index-grid">
+              <a class="index-card" href="adult-day.html">
+                <div class="pill-row"><span class="status ok">Template</span><span class="status info">Customize</span><span class="status violet">Runtime</span></div>
+                <h3>Adult Day</h3>
+                <p>Server adult day presets imported into facility drafts with walk-ins, family referrals, transportation review, diet, medication, and caregiver readiness.</p>
+              </a>
+              <a class="index-card" href="adult-day-memory.html">
+                <div class="pill-row"><span class="status ok">Template</span><span class="status info">Customize</span><span class="status violet">Runtime</span></div>
+                <h3>Adult Day + Memory Support</h3>
+                <p>Server memory-support presets imported into facility drafts with cognitive risk, wandering, caregiver burden, enhanced supervision, and safety-specific evidence gates.</p>
+              </a>
+              <a class="index-card" href="home-care.html">
+                <div class="pill-row"><span class="status ok">Template</span><span class="status info">Customize</span><span class="status violet">Runtime</span></div>
+                <h3>Home Care / Personal Care</h3>
+                <p>Server home care presets imported into facility drafts with address fit, authorization readiness, geography, caregiver matching, and visit feasibility.</p>
+              </a>
+              <a class="index-card" href="idd-hcbs.html">
+                <div class="pill-row"><span class="status ok">Template</span><span class="status info">Customize</span><span class="status violet">Runtime</span></div>
+                <h3>IDD / HCBS</h3>
+                <p>Server HCBS presets imported into facility drafts with guardianship, person-centered preferences, support coordination, funding rules, and day/community services.</p>
+              </a>
+              <a class="index-card" href="aba.html">
+                <div class="pill-row"><span class="status ok">Template</span><span class="status info">Customize</span><span class="status violet">Runtime</span></div>
+                <h3>ABA</h3>
+                <p>Server ABA presets imported into facility drafts with diagnostic review, BCBA gate, school details, payer authorizations, waitlist, and staffing readiness.</p>
+              </a>
+              <a class="index-card" href="assisted-living-memory.html">
+                <div class="pill-row"><span class="status ok">Template</span><span class="status info">Customize</span><span class="status violet">Runtime</span></div>
+                <h3>Assisted Living / Memory Care</h3>
+                <p>Server residential admissions presets imported into facility drafts with financial readiness, room fit, care level review, family coordination, and move-in activation.</p>
+              </a>
+            </div>
+            <p class="footer-note">These are independent static visualizations. They are intentionally dense and operational, with realistic records and compact UI treatment.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

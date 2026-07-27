@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UCare Intake Flow Visualization</title>
+  <link rel="stylesheet" href="visualization.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">UC</div>
+        <div><h1>UCare</h1><small>Clearer Intake Flow</small></div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-title">Flow</div>
+        <a class="nav-item active" href="flow-index.html"><span>Flow Index</span><span>Start</span></a>
+        <a class="nav-item" href="template-library.html"><span>1. Template Library</span><span>Server</span></a>
+        <a class="nav-item" href="template-import.html"><span>2. Import to Facility</span><span>Bridge</span></a>
+        <a class="nav-item" href="facility-customization.html"><span>3. Facility Draft Editor</span><span>Local</span></a>
+        <a class="nav-item" href="runtime-forms.html"><span>4. Runtime Forms</span><span>Live</span></a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-title">Legacy</div>
+        <a class="nav-item" href="index.html"><span>Previous Pack</span><span>v1</span></a>
+      </div>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <div class="context">
+          <span class="context-pill"><strong>Goal</strong> One screen, one job</span>
+          <span class="context-pill"><strong>Date</strong> July 27, 2026</span>
+        </div>
+      </div>
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h2>Clearer Intake UI Flow</h2>
+            <p>The simpler model is: choose a server template, import it into a facility draft, edit the facility draft, then use the published form at runtime.</p>
+          </div>
+        </div>
+
+        <div class="summary-strip">
+          <div class="metric"><label>Screens</label><strong>4</strong></div>
+          <div class="metric"><label>Jobs Per Screen</label><strong>1</strong></div>
+          <div class="metric"><label>Server-Owned</label><strong>Templates only</strong></div>
+          <div class="metric"><label>Facility-Owned</label><strong>Draft + Published</strong></div>
+          <div class="metric"><label>Runtime Reads</label><strong>Published version</strong></div>
+          <div class="metric"><label>Design Rule</label><strong>No mixed ownership</strong></div>
+        </div>
+
+        <section class="section">
+          <div class="section-head">
+            <div class="section-title"><h3>Recommended User Flow</h3><span>Operationally clear</span></div>
+          </div>
+          <div class="section-body">
+            <div class="grid-4">
+              <a class="index-card" href="template-library.html">
+                <div class="kicker">Step 1</div>
+                <h3>Template Library</h3>
+                <p>Browse server-owned templates by facility type and program type. No facility editing here.</p>
+              </a>
+              <a class="index-card" href="template-import.html">
+                <div class="kicker">Step 2</div>
+                <h3>Import to Facility</h3>
+                <p>Select facility and program, preview what will be imported, and create a local facility draft.</p>
+              </a>
+              <a class="index-card" href="facility-customization.html">
+                <div class="kicker">Step 3</div>
+                <h3>Facility Draft Editor</h3>
+                <p>Edit only the facility-owned draft. This is where template customization happens.</p>
+              </a>
+              <a class="index-card" href="runtime-forms.html">
+                <div class="kicker">Step 4</div>
+                <h3>Runtime Forms</h3>
+                <p>Staff and families use the published facility version. No template concepts appear here.</p>
+              </a>
+            </div>
+            <p class="footer-note">This v2 pack is intentionally simpler than the earlier visualization. The objective is clarity of ownership and purpose before visual ornament.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

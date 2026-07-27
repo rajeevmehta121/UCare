@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UCare ABA Intake</title><link rel="stylesheet" href="visualization.css"></head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">UC</div><div><h1>UCare</h1><small>ABA Visualization</small></div></div>
+    <div class="nav-group"><div class="nav-title">Views</div><a class="nav-item active" href="#template"><span>Template</span><span>Preset</span></a><a class="nav-item" href="#customization"><span>Customization</span><span>Edit</span></a><a class="nav-item" href="#runtime"><span>Runtime</span><span>Live case</span></a></div>
+    <div class="nav-group"><div class="nav-title">Other Types</div><a class="nav-item" href="idd-hcbs.html"><span>IDD / HCBS</span><span>Prev</span></a><a class="nav-item" href="assisted-living-memory.html"><span>Assisted Living / Memory</span><span>Next</span></a></div>
+  </aside>
+  <main class="content">
+    <div class="topbar"><div class="context"><span class="context-pill"><strong>Facility</strong> SUN-07 Sunrise ABA Center</span><span class="context-pill"><strong>Program</strong> Center-Based ABA + In-Home ABA</span></div><div class="top-actions"><a class="button" href="index.html">All Visualizations</a><button class="button primary">Create Referral</button></div></div>
+    <div class="page">
+      <div class="page-head"><div><h2>ABA Intake</h2><p>Diagnosis, parent/guardian, school context, BCBA review, authorization readiness, and staffing/schedule fit in one compact flow.</p></div></div>
+      <div class="summary-strip"><div class="metric"><label>Active Sources</label><strong>4</strong></div><div class="metric"><label>Waitlist</label><strong>Priority by auth + staffing</strong></div><div class="metric"><label>BCBA Gate</label><strong>Required</strong></div><div class="metric"><label>School Fields</label><strong>Conditional</strong></div><div class="metric"><label>AI Assist</label><strong>Dx + auth summary</strong></div><div class="metric"><label>Avg Admit Cycle</label><strong>8.4 days</strong></div></div>
+      <section class="section" id="template">
+        <div class="section-head"><div class="section-title"><h3>Template</h3><span>Server template library for ABA</span></div><small>Server presets → import to SUN-07 facility draft</small></div>
+        <div class="section-body stack">
+          <div class="grid-3"><div class="card"><h4>Server library</h4><p>Global templates: Center-Based, In-Home, Mixed Setting, School-Coordination Heavy.</p></div><div class="card"><h4>Import target</h4><p>Import into `SUN-07 / Center-Based ABA + In-Home ABA` creates local draft `SUN-07-INT-ABA-0015`.</p></div><div class="card"><h4>Ownership</h4><p>BCBA, authorization, and staffing rules are tuned on the facility draft after import. Server preset remains reusable.</p></div></div>
+          <div class="hero hero-grid"><div><div class="kicker">Server Template Chosen</div><h3 class="tight">ABA Intake - Authorization and Staffing Ready</h3><p>Structured for parent-driven referrals and clinic-driven packets with diagnostic review, requested setting, school information, BCBA review, assessment scheduling, and payer authorization.</p><div class="pill-row" style="margin-top:10px"><span class="chip"><strong>Tracks</strong> center-based, in-home</span><span class="chip"><strong>Version</strong> v5.0</span><span class="chip"><strong>Protected</strong> BCBA decision gates</span></div></div><div class="card"><h4>Preset behavior</h4><p>Separates clinical suitability from financial authorization and then from staffing feasibility, reducing waitlist noise and non-start admits.</p></div></div>
+          <div class="grid-3"><div class="card"><h4>Required evidence</h4><p>Diagnosis report, parent/guardian, insurance, requested setting, availability, school info when relevant, prior therapies.</p></div><div class="card"><h4>AI defaults</h4><p>Extract diagnosis, map insurance identifiers, summarize therapy history, and flag missing school-release consent.</p></div><div class="card"><h4>Waitlist policy</h4><p>Can waitlist after clinical fit if auth or staffing remains open.</p></div></div>
+        </div>
+      </section>
+      <section class="section" id="customization">
+        <div class="section-head"><div class="section-title"><h3>Customization</h3><span>Editing imported SUN-07 facility draft</span></div><small>Evidence + movement policy on local draft</small></div>
+        <div class="section-body">
+          <div class="step-row"><span class="step-pill">1 Profile</span><span class="step-pill">2 Sources</span><span class="step-pill active">3 Evidence</span><span class="step-pill">4 Movement</span><span class="step-pill">5 Publish</span></div>
+          <div class="grid-2">
+            <div class="stack">
+              <table class="table"><thead><tr><th>Evidence</th><th>When</th><th>Satisfaction</th><th>Impact</th><th>Reviewer</th></tr></thead><tbody><tr><td><strong>Diagnostic report</strong></td><td>Always</td><td>Document-only</td><td><span class="status ok">Blocks BCBA review</span></td><td>BCBA</td></tr><tr><td><strong>Parent / guardian consent</strong></td><td>Always</td><td>Field-and-document</td><td><span class="status ok">Blocks assessment scheduling</span></td><td>Intake coordinator</td></tr><tr><td><strong>Requested setting + availability</strong></td><td>Always</td><td>Field-only</td><td><span class="status ok">Blocks staffing fit</span></td><td>Scheduler</td></tr><tr><td><strong>School information</strong></td><td>If school-based coordination likely</td><td>Conditional field-only</td><td><span class="status info">Routing signal</span></td><td>Family liaison</td></tr><tr><td><strong>Authorization</strong></td><td>If payer requires</td><td>Field-or-document</td><td><span class="status ok">Blocks activation</span></td><td>Authorization specialist</td></tr></tbody></table>
+              <div class="card"><h4>Movement policy</h4><p class="small muted">New → Diagnostic Review → BCBA Clinical Fit → Assessment Scheduling → Authorization Ready → Staffing Fit → Admission Ready → Enrolled</p></div>
+            </div>
+            <div class="stack">
+              <div class="card"><h4>Current draft settings</h4><div class="form-grid"><div class="field"><label>Family completion</label><div class="value">Enabled - safe sections only</div></div><div class="field"><label>School release</label><div class="value">Conditional</div></div><div class="field"><label>Waitlist entry</label><div class="value">After BCBA fit</div></div><div class="field"><label>Multi-program request</label><div class="value">Center + in-home allowed</div></div></div></div>
+              <div class="ai-panel"><h4>AI assistance on customization</h4><ul><li>Suggests separating center-based and in-home availability matrices because staffing conflict reasons differ materially.</li><li>Flags that diagnostic-report freshness window is not defined; recommends 365-day default with BCBA override.</li><li>Recommends denial reasons for “clinical fit no” versus “authorization unavailable” versus “no schedule capacity”.</li></ul></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="runtime">
+        <div class="section-head"><div class="section-title"><h3>Runtime Use</h3><span>Live ABA intake case</span></div><small>Case ABA-26-0671</small></div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div class="stack">
+              <div class="card"><div class="kicker">Applicant</div><h4 style="margin-top:4px">Noah Shah, 7</h4><p>Source: Parent web intake · Requested settings: center-based after school + Saturday in-home · Insurance: Horizon BCBS · School: Trenton STEM Academy</p><div class="pill-row" style="margin-top:8px"><span class="status ok">Diagnostic packet complete</span><span class="status info">BCBA fit approved</span><span class="status warn">Authorization open</span></div></div>
+              <table class="table"><thead><tr><th>Section</th><th>Status</th><th>Value</th><th>Impact</th></tr></thead><tbody><tr><td>Diagnostic report</td><td><span class="status ok">Complete</span></td><td>ADOS + psychologist report uploaded</td><td>Passed</td></tr><tr><td>Guardian / consent</td><td><span class="status ok">Complete</span></td><td>Mother signed digital intake packet</td><td>Passed</td></tr><tr><td>Availability</td><td><span class="status ok">Complete</span></td><td>Mon-Thu after 3 PM, Sat 9-1</td><td>Used for staffing fit</td></tr><tr><td>School coordination</td><td><span class="status warn">Open</span></td><td>Release form not returned</td><td>Does not block activation</td></tr><tr><td>Authorization</td><td><span class="status warn">Pending</span></td><td>8 hours/week submitted to payer</td><td>Blocks start date</td></tr></tbody></table>
+            </div>
+            <div class="stack">
+              <div class="ai-panel"><h4>AI runtime assist</h4><ul><li>Extracted diagnostic age and prior therapy history into structured fields.</li><li>Detected schedule preference mismatch with current center afternoon openings on Tuesday/Thursday only.</li><li>Suggested next action: offer center-based Tue/Thu start while in-home Saturday stays pending authorization.</li></ul></div>
+              <div class="card"><h4>Queue timeline</h4><div class="timeline"><div class="timeline-row"><span class="timeline-mark done"></span><div><strong>Diagnostic review</strong><div class="small muted">Completed Jul 26, 2026</div></div><span class="status ok">Done</span></div><div class="timeline-row"><span class="timeline-mark done"></span><div><strong>BCBA fit</strong><div class="small muted">Approved for center + home mix</div></div><span class="status ok">Done</span></div><div class="timeline-row"><span class="timeline-mark active"></span><div><strong>Authorization ready</strong><div class="small muted">Payer response due Jul 29</div></div><span class="status warn">Open</span></div><div class="timeline-row"><span class="timeline-mark"></span><div><strong>Staffing fit</strong><div class="small muted">Partially feasible based on after-school slots</div></div><span class="status info">Queued</span></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

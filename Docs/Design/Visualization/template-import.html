@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UCare Template Import</title>
+  <link rel="stylesheet" href="visualization.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">UC</div><div><h1>UCare</h1><small>Import to Facility</small></div></div>
+      <div class="nav-group">
+        <div class="nav-title">Flow</div>
+        <a class="nav-item" href="template-library.html"><span>1. Template Library</span><span>Prev</span></a>
+        <a class="nav-item active" href="template-import.html"><span>2. Import to Facility</span><span>Bridge</span></a>
+        <a class="nav-item" href="facility-customization.html"><span>3. Facility Draft Editor</span><span>Next</span></a>
+      </div>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <div class="context">
+          <span class="context-pill"><strong>Ownership</strong> Server to Facility</span>
+          <span class="context-pill"><strong>User Job</strong> Create local draft</span>
+        </div>
+      </div>
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h2>Import to Facility</h2>
+            <p>Left rail chooses target, center confirms import, right drawer shows impact.</p>
+          </div>
+        </div>
+
+        <div class="workflow-shell">
+          <div class="rail">
+            <div class="rail-panel">
+              <div class="panel-head"><h4>Target Selection</h4><small class="muted">Where to import</small></div>
+              <div class="panel-body">
+                <div class="picker-list">
+                  <div class="picker-item active"><h5>SUN-01 Sunrise Trenton Adult Day</h5><p>Program: Adult Day Social + Medical</p></div>
+                  <div class="picker-item"><h5>SUN-02 Hamilton Day + Memory</h5><p>Program: Cognitive Support Day</p></div>
+                  <div class="picker-item"><h5>SUN-03 Princeton Community Day</h5><p>Program: Social Day Services</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas">
+            <div class="canvas-panel">
+              <div class="panel-head"><h4>Import Confirmation</h4><small class="muted">One action screen</small></div>
+              <div class="panel-body">
+                <div class="workflow-steps">
+                  <span class="workflow-step done">Template Selected</span>
+                  <span class="workflow-step active">Confirm Import</span>
+                  <span class="workflow-step">Edit Draft</span>
+                </div>
+                <div class="task-card">
+                  <h4>Import Summary</h4>
+                  <div class="form-grid">
+                    <div class="field"><label>Server template</label><div class="value">Adult Day - Standard Community v3.2</div></div>
+                    <div class="field"><label>Facility</label><div class="value">SUN-01 Sunrise Trenton Adult Day</div></div>
+                    <div class="field"><label>Program</label><div class="value">Adult Day Social + Medical</div></div>
+                    <div class="field"><label>Resulting local draft id</label><div class="value">SUN-01-INT-AD-0007</div></div>
+                  </div>
+                  <div class="subsection">
+                    <div class="action-row">
+                      <a class="button primary" href="facility-customization.html">Create Draft and Continue</a>
+                      <a class="button" href="template-library.html">Back to Library</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="task-card">
+                  <h4>Import Result</h4>
+                  <table class="table">
+                    <thead><tr><th>Copied into local draft</th><th>Count</th><th>Editable later</th></tr></thead>
+                    <tbody>
+                      <tr><td>Sources</td><td>5</td><td>Yes</td></tr>
+                      <tr><td>Evidence rules</td><td>12</td><td>Yes</td></tr>
+                      <tr><td>Stage graph</td><td>7</td><td>Partly</td></tr>
+                      <tr><td>Protected rules tracked</td><td>11</td><td>Override-controlled</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="drawer">
+            <div class="drawer-panel">
+              <div class="panel-head"><h4>Impact Drawer</h4><small class="muted">Before you import</small></div>
+              <div class="panel-body">
+                <div class="card">
+                  <h4>Existing state</h4>
+                  <p class="small muted">SUN-01 currently has Published v6 active. Import will create a new draft only. Runtime stays on Published v6 until the new draft is published.</p>
+                </div>
+                <div class="card">
+                  <h4>Checklist created after import</h4>
+                  <p class="small muted">Transport fallback queue, denial reason review, bilingual pickup prompt, and hospital-source diet timing review.</p>
+                </div>
+                <div class="ai-panel">
+                  <h4>AI import assist</h4>
+                  <ul>
+                    <li>Warns if template is over-configured for target site.</li>
+                    <li>Highlights local differences from current published version.</li>
+                    <li>Prepares post-import checklist instead of expanding this screen.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

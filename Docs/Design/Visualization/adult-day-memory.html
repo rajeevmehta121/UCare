@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UCare Adult Day Memory Intake</title><link rel="stylesheet" href="visualization.css"></head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">UC</div><div><h1>UCare</h1><small>Adult Day + Memory</small></div></div>
+    <div class="nav-group"><div class="nav-title">Views</div><a class="nav-item active" href="#template"><span>Template</span><span>Preset</span></a><a class="nav-item" href="#customization"><span>Customization</span><span>Edit</span></a><a class="nav-item" href="#runtime"><span>Runtime</span><span>Live case</span></a></div>
+    <div class="nav-group"><div class="nav-title">Other Types</div><a class="nav-item" href="adult-day.html"><span>Adult Day</span><span>Prev</span></a><a class="nav-item" href="home-care.html"><span>Home Care</span><span>Next</span></a></div>
+  </aside>
+  <main class="content">
+    <div class="topbar"><div class="context"><span class="context-pill"><strong>Facility</strong> SUN-02 Hamilton Day + Memory</span><span class="context-pill"><strong>Program</strong> Cognitive Support Day Services</span></div><div class="top-actions"><a class="button" href="index.html">All Visualizations</a><button class="button primary">Create Referral</button></div></div>
+    <div class="page">
+      <div class="page-head"><div><h2>Adult Day + Memory Support Intake</h2><p>Adult day intake with enhanced safety, cognition, wandering, family burden, and supervision-fit review.</p></div></div>
+      <div class="summary-strip"><div class="metric"><label>Active Sources</label><strong>4</strong></div><div class="metric"><label>Safety Gates</label><strong>5</strong></div><div class="metric"><label>POA Required</label><strong>Conditional</strong></div><div class="metric"><label>AI Risk Summary</label><strong>Enabled</strong></div><div class="metric"><label>Avg Completion</label><strong>1.7 days</strong></div><div class="metric"><label>High-risk Queue</label><strong>Memory RN</strong></div></div>
+
+      <section class="section" id="template">
+        <div class="section-head"><div class="section-title"><h3>Template</h3><span>Server template library with memory-support safety extensions</span></div><small>Server presets → import to SUN-02 facility draft</small></div>
+        <div class="section-body stack">
+          <div class="grid-3"><div class="card"><h4>Server library</h4><p>Global templates: Standard Adult Day, Memory Support, High-Risk Memory, County-funded Memory.</p></div><div class="card"><h4>Import target</h4><p>Import into `SUN-02 / Cognitive Support Day Services` creates local draft `SUN-02-INT-MEM-0004`.</p></div><div class="card"><h4>Ownership</h4><p>After import, SUN-02 customizes its own draft. The server preset remains unchanged for other facilities.</p></div></div>
+          <div class="hero hero-grid">
+            <div><div class="kicker">Server Template Chosen</div><h3 class="tight">Adult Day Memory Support - Enhanced Safety</h3><p>Builds on standard adult day with cognition, wandering, caregiver burden, POA, emergency escalation, and supervised transition controls.</p><div class="pill-row" style="margin-top:10px"><span class="chip"><strong>Version</strong> v2.9</span><span class="chip"><strong>Protected</strong> wandering + elopement rules</span><span class="chip"><strong>Preset fit</strong> day memory support</span></div></div>
+            <div class="card"><h4>Included deltas vs standard adult day</h4><div class="list"><div class="list-row"><div><strong>New evidence</strong><p class="tight small muted">Wandering risk, behavior profile, caregiver burden, POA</p></div><div><strong>4</strong></div><div><span class="status ok">Added</span></div><div class="small muted">Safety focused</div></div><div class="list-row"><div><strong>New stage</strong><p class="tight small muted">Enhanced supervision review</p></div><div><strong>1</strong></div><div><span class="status ok">Added</span></div><div class="small muted">RN + program lead</div></div></div></div>
+          </div>
+          <div class="grid-3">
+            <div class="card"><h4>Safety controls</h4><p>Elopement concern, fall concern, caregiver burnout, and emergency responder instructions can independently block admit.</p></div>
+            <div class="card"><h4>AI defaults</h4><p>Extracts cognition references, flags wandering keywords, drafts structured caregiver burden summary, and suggests higher supervision when packet signals nighttime confusion.</p></div>
+            <div class="card"><h4>Recommended fit</h4><p>Programs that must distinguish standard day participation from memory-support staffing and supervision needs before attendance starts.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="customization">
+        <div class="section-head"><div class="section-title"><h3>Customization</h3><span>Editing imported SUN-02 memory facility draft</span></div><small>Evidence + movement review on local draft</small></div>
+        <div class="section-body">
+          <div class="step-row"><span class="step-pill">1 Profile</span><span class="step-pill">2 Sources</span><span class="step-pill active">3 Evidence</span><span class="step-pill">4 Movement</span><span class="step-pill">5 Publish</span></div>
+          <div class="grid-2">
+            <div class="stack">
+              <table class="table">
+                <thead><tr><th>Evidence rule</th><th>Condition</th><th>Effect</th><th>Reviewer</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Cognitive diagnosis / concern</strong><div class="small muted">Required for all memory referrals</div></td><td>Always</td><td><span class="status ok">Blocks decision</span></td><td>Memory RN</td></tr>
+                  <tr><td><strong>Wandering / elopement risk</strong><div class="small muted">Structured field set + reviewer attestation</div></td><td>If memory support selected</td><td><span class="status ok">Blocks admit</span></td><td>Program lead</td></tr>
+                  <tr><td><strong>POA / authorized representative</strong><div class="small muted">Field or document</div></td><td>If impaired decision capacity noted</td><td><span class="status warn">Warns then blocks activation</span></td><td>Social worker</td></tr>
+                  <tr><td><strong>Caregiver burden screen</strong><div class="small muted">Short scale + notes</div></td><td>Always</td><td><span class="status info">Routing signal</span></td><td>Family liaison</td></tr>
+                  <tr><td><strong>Emergency response instructions</strong><div class="small muted">Required when behavior risk high</div></td><td>Conditional</td><td><span class="status ok">Blocks transport enrollment</span></td><td>RN</td></tr>
+                </tbody>
+              </table>
+              <div class="ai-panel"><h4>AI assistance on customization</h4><ul><li>Suggests splitting wandering risk into daytime exit-seeking and vehicle-transfer risk for better transport fit.</li><li>Flags that caregiver burden currently warns only; benchmark recommends block on severe burnout if no alternate contact exists.</li><li>Recommends separate closure reasons for supervision mismatch vs medical unsuitability.</li></ul></div>
+            </div>
+            <div class="stack">
+              <div class="card"><h4>Movement policy highlights</h4><div class="timeline"><div class="timeline-row"><span class="timeline-mark active"></span><div><strong>Enhanced supervision review</strong><div class="small muted">Runs after evidence completion if wandering or nighttime confusion is high.</div></div><span class="status ok">Active</span></div><div class="timeline-row"><span class="timeline-mark done"></span><div><strong>High-risk escalation</strong><div class="small muted">4-hour hard aging to Memory RN + Program Director.</div></div><span class="status violet">4h</span></div><div class="timeline-row"><span class="timeline-mark warn"></span><div><strong>Publish warning</strong><div class="small muted">No alternate after-hours queue for family crisis callbacks.</div></div><span class="status warn">Open</span></div></div></div>
+              <div class="card"><h4>Draft values</h4><div class="form-grid"><div class="field"><label>Walk-in allowed</label><div class="value">No</div></div><div class="field"><label>Family completion</label><div class="value">Yes - limited sections</div></div><div class="field"><label>Waitlist</label><div class="value">Program isolated</div></div><div class="field"><label>Decision authority</label><div class="value">RN recommend / Director approve</div></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="runtime">
+        <div class="section-head"><div class="section-title"><h3>Runtime Use</h3><span>Live memory-support referral</span></div><small>Case MS-26-0318</small></div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div class="stack">
+              <div class="card"><div class="kicker">Applicant</div><h4 style="margin-top:4px">Harold Nguyen, 81</h4><p>Source: Daughter via web referral · Program: Cognitive Support Day Services · Requested start: Aug 3, 2026 · Risk: evening agitation, occasional exit-seeking</p><div class="pill-row" style="margin-top:8px"><span class="status info">Supervision review pending</span><span class="status warn">POA evidence incomplete</span><span class="status risk">Wandering risk high</span></div></div>
+              <table class="table"><thead><tr><th>Section</th><th>Status</th><th>Runtime note</th><th>Impact</th></tr></thead><tbody><tr><td>Cognitive diagnosis</td><td><span class="status ok">Complete</span></td><td>Neurology note uploaded</td><td>Passed</td></tr><tr><td>Behavior / wandering</td><td><span class="status ok">Reviewed</span></td><td>Exit-seeking twice in last month</td><td>Triggers supervision review</td></tr><tr><td>POA / representative</td><td><span class="status warn">Pending</span></td><td>Daughter states POA exists, copy not uploaded</td><td>Blocks activation only</td></tr><tr><td>Caregiver burden</td><td><span class="status ok">High</span></td><td>Caregiver burnout score 8/10</td><td>Family support referral generated</td></tr><tr><td>Emergency instructions</td><td><span class="status ok">Complete</span></td><td>911 + daughter + spouse contact order documented</td><td>Passed</td></tr></tbody></table>
+            </div>
+            <div class="stack">
+              <div class="ai-panel"><h4>AI runtime assist</h4><ul><li>Summarized family narrative into structured supervision concerns.</li><li>Flagged mismatch between requested 5-day attendance and caregiver note indicating overstimulation after 3 PM.</li><li>Recommended next action: offer graduated 3-day start and complete POA upload before activation.</li></ul></div>
+              <div class="card"><h4>Stage timeline</h4><div class="timeline"><div class="timeline-row"><span class="timeline-mark done"></span><div><strong>New referral</strong><div class="small muted">Jul 27, 2026 09:41 AM</div></div><span class="status ok">Done</span></div><div class="timeline-row"><span class="timeline-mark done"></span><div><strong>Evidence review</strong><div class="small muted">Family interview and packet uploaded</div></div><span class="status ok">Done</span></div><div class="timeline-row"><span class="timeline-mark active"></span><div><strong>Enhanced supervision review</strong><div class="small muted">Program lead due 2:00 PM today</div></div><span class="status warn">Open</span></div><div class="timeline-row"><span class="timeline-mark"></span><div><strong>Admission ready</strong><div class="small muted">Blocked by POA upload</div></div><span class="status risk">Blocked</span></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

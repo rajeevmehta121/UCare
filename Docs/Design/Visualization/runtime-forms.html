@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UCare Runtime Forms</title>
+  <link rel="stylesheet" href="visualization.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">UC</div><div><h1>UCare</h1><small>Runtime Intake Forms</small></div></div>
+      <div class="nav-group">
+        <div class="nav-title">Flow</div>
+        <a class="nav-item" href="facility-customization.html"><span>3. Facility Draft Editor</span><span>Prev</span></a>
+        <a class="nav-item active" href="runtime-forms.html"><span>4. Runtime Forms</span><span>Live</span></a>
+      </div>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <div class="context">
+          <span class="context-pill"><strong>Ownership</strong> Published Facility Version</span>
+          <span class="context-pill"><strong>User Job</strong> Work the case</span>
+        </div>
+      </div>
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h2>Runtime Intake Forms</h2>
+            <p>At runtime, the user should see a case workflow, not configuration concepts.</p>
+          </div>
+        </div>
+
+        <div class="workflow-shell">
+          <div class="rail">
+            <div class="rail-panel">
+              <div class="panel-head"><h4>Case Queue</h4><small class="muted">Today</small></div>
+              <div class="panel-body">
+                <div class="picker-list">
+                  <div class="picker-item active"><h5>AD-26-0841 Eleanor Bishop</h5><p>Hospital discharge · 1 blocker · due today</p></div>
+                  <div class="picker-item"><h5>AD-26-0842 Priya Johnson</h5><p>Family inquiry · transport pending</p></div>
+                  <div class="picker-item"><h5>AD-26-0843 Mary Johnson</h5><p>Walk-in · nurse review open</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas">
+            <div class="canvas-panel">
+              <div class="panel-head"><h4>Case Workspace</h4><small class="muted">Published form in use</small></div>
+              <div class="panel-body">
+                <div class="workflow-steps">
+                  <span class="workflow-step">New</span>
+                  <span class="workflow-step">Screening</span>
+                  <span class="workflow-step active">Evidence</span>
+                  <span class="workflow-step">Transport</span>
+                  <span class="workflow-step">Admit</span>
+                </div>
+
+                <div class="task-card">
+                  <div class="kicker">Active task</div>
+                  <h4>Resolve diet / allergy confirmation for Eleanor Bishop</h4>
+                  <p class="small muted">This screen reflects SUN-01 Adult Day Published v7. No template or draft terminology is shown to the runtime user.</p>
+                  <div class="inline-metrics">
+                    <span class="mini-stat"><strong>1</strong> blocker</span>
+                    <span class="mini-stat"><strong>2</strong> completed today</span>
+                    <span class="mini-stat"><strong>Owner</strong> Karen Douglas, RN</span>
+                  </div>
+                </div>
+
+                <div class="task-card">
+                  <h4>Current sections</h4>
+                  <table class="table">
+                    <thead><tr><th>Section</th><th>Status</th><th>Current data</th></tr></thead>
+                    <tbody>
+                      <tr><td>Identity</td><td><span class="status ok">Complete</span></td><td>Legal name, DOB, phone, address verified</td></tr>
+                      <tr><td>Caregiver / emergency</td><td><span class="status ok">Complete</span></td><td>Daughter Lisa Bishop confirmed</td></tr>
+                      <tr><td>Medication</td><td><span class="status warn">Review</span></td><td>8 meds extracted from packet</td></tr>
+                      <tr><td>Diet / allergy</td><td><span class="status risk">Missing</span></td><td>No confirmation yet</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="subsection">
+                    <div class="action-row">
+                      <button class="button primary">Call Caregiver</button>
+                      <button class="button">Mark Attempt</button>
+                      <button class="button">Open Packet</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="drawer">
+            <div class="drawer-panel">
+              <div class="panel-head"><h4>Case Drawer</h4><small class="muted">Secondary detail</small></div>
+              <div class="panel-body">
+                <div class="ai-panel">
+                  <h4>AI runtime assist</h4>
+                  <ul>
+                    <li>Extracted medication list from discharge packet.</li>
+                    <li>Flagged likely pureed diet reference in packet narrative.</li>
+                    <li>Suggested next action: caregiver call before trial slot release.</li>
+                  </ul>
+                </div>
+                <div class="card">
+                  <h4>Next transitions</h4>
+                  <p class="small muted">Once diet/allergy is confirmed, the case auto-queues to Transport Review. Medication review remains warning-only at this stage.</p>
+                </div>
+                <div class="card">
+                  <h4>Context</h4>
+                  <p class="small muted">Source: Hospital discharge · Requested start: July 29, 2026 · Transport eligible: yes · Payer ready: yes</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UCare Home Care Intake</title><link rel="stylesheet" href="visualization.css"></head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">UC</div><div><h1>UCare</h1><small>Home Care Visualization</small></div></div>
+    <div class="nav-group"><div class="nav-title">Views</div><a class="nav-item active" href="#template"><span>Template</span><span>Preset</span></a><a class="nav-item" href="#customization"><span>Customization</span><span>Edit</span></a><a class="nav-item" href="#runtime"><span>Runtime</span><span>Live case</span></a></div>
+    <div class="nav-group"><div class="nav-title">Other Types</div><a class="nav-item" href="adult-day-memory.html"><span>Adult Day + Memory</span><span>Prev</span></a><a class="nav-item" href="idd-hcbs.html"><span>IDD / HCBS</span><span>Next</span></a></div>
+  </aside>
+  <main class="content">
+    <div class="topbar"><div class="context"><span class="context-pill"><strong>Facility</strong> SUN-04 Home &amp; Personal Care Services</span><span class="context-pill"><strong>Program</strong> Personal Care + Dementia Support</span></div><div class="top-actions"><a class="button" href="index.html">All Visualizations</a><button class="button primary">Create Referral</button></div></div>
+    <div class="page">
+      <div class="page-head"><div><h2>Home Care / Personal Care Intake</h2><p>Service-area intake with address fit, payer readiness, authorization controls, caregiver matching, and operational feasibility.</p></div></div>
+      <div class="summary-strip"><div class="metric"><label>Service Counties</label><strong>4</strong></div><div class="metric"><label>Auth-sensitive Sources</label><strong>3</strong></div><div class="metric"><label>Travel Rules</label><strong>Active</strong></div><div class="metric"><label>Avg First Visit Lag</label><strong>2.1 days</strong></div><div class="metric"><label>AI Extraction</label><strong>Orders + auth</strong></div><div class="metric"><label>Fast Track</label><strong>Hospital only</strong></div></div>
+      <section class="section" id="template">
+        <div class="section-head"><div class="section-title"><h3>Template</h3><span>Server template library for home / community service-area</span></div><small>Server presets → import to SUN-04 facility draft</small></div>
+        <div class="section-body stack">
+          <div class="grid-3"><div class="card"><h4>Server library</h4><p>Global templates: Authorization Aware, Private Pay Quick Start, Discharge Heavy, Dementia Home Support.</p></div><div class="card"><h4>Import target</h4><p>Import into `SUN-04 / Personal Care + Dementia Support` creates local draft `SUN-04-INT-HC-0012`.</p></div><div class="card"><h4>Ownership</h4><p>Local team edits geography, payer, and authorization rules after import. Server preset remains untouched.</p></div></div>
+          <div class="hero hero-grid">
+            <div><div class="kicker">Server Template Chosen</div><h3 class="tight">Home Care Intake - Authorization Aware</h3><p>Built for personal care, respite, and dementia support across multiple counties. Includes address validation, service access, payer verification, and travel-based operational checks.</p><div class="pill-row" style="margin-top:10px"><span class="chip"><strong>Sources</strong> family, hospital, payer, web, walk-in</span><span class="chip"><strong>Stages</strong> 8</span><span class="chip"><strong>Evidence</strong> 15</span></div></div>
+            <div class="card"><h4>Preset strengths</h4><p>Fast-track path for discharge planners, conditional auth gate for waiver / managed care, and service address fit review before admission activation.</p></div>
+          </div>
+          <table class="table"><thead><tr><th>Bundle</th><th>Included</th><th>Operational reason</th><th>Editable</th></tr></thead><tbody><tr><td>Source bundle</td><td>Hospital discharge, payer CM, family, walk-in, web</td><td>Mixed high-detail and low-detail entry</td><td>Yes</td></tr><tr><td>Evidence bundle</td><td>Address, access notes, payer, auth, caregiver availability, transport need</td><td>Visit feasibility before activation</td><td>Yes</td></tr><tr><td>Movement bundle</td><td>Eligibility + auth readiness + staffing feasibility</td><td>Avoid operational admits that cannot staff</td><td>Partly</td></tr></tbody></table>
+        </div>
+      </section>
+      <section class="section" id="customization">
+        <div class="section-head"><div class="section-title"><h3>Customization</h3><span>Editing imported SUN-04 facility draft</span></div><small>Movement + sources in compact local admin view</small></div>
+        <div class="section-body">
+          <div class="step-row"><span class="step-pill">1 Profile</span><span class="step-pill active">2 Sources</span><span class="step-pill">3 Evidence</span><span class="step-pill">4 Movement</span><span class="step-pill">5 Publish</span></div>
+          <div class="grid-2">
+            <div class="stack">
+              <table class="table"><thead><tr><th>Source</th><th>Min create</th><th>Fast track</th><th>Auth expectation</th><th>Owner</th></tr></thead><tbody><tr><td><strong>Hospital discharge</strong></td><td>Name, DOB, service address, packet, start date</td><td><span class="status ok">Yes</span></td><td>Warn at create, block at activate</td><td>Hospital intake RN</td></tr><tr><td><strong>Payer case manager</strong></td><td>Name, DOB, member id, requested hours</td><td><span class="status warn">Conditional</span></td><td>Expected within 24h</td><td>Authorization team</td></tr><tr><td><strong>Family inquiry</strong></td><td>Name, phone, county, service need</td><td><span class="status">No</span></td><td>Not required initially</td><td>Intake coordinator</td></tr><tr><td><strong>Walk-in</strong></td><td>Name, phone, town, requested service</td><td><span class="status">No</span></td><td>Not required initially</td><td>Front desk</td></tr></tbody></table>
+              <table class="table"><thead><tr><th>Movement policy</th><th>Current rule</th><th>Why</th></tr></thead><tbody><tr><td>Address fit</td><td>Block activation if outside Mercer, Middlesex, Essex, Union</td><td>Staffing/travel control</td></tr><tr><td>Service access note</td><td>Required before staffing feasibility stage</td><td>Avoid unsafe first visit</td></tr><tr><td>Authorization readiness</td><td>Blocks activation for managed care, warns for private pay</td><td>Reduce nonbillable starts</td></tr><tr><td>Caregiver match profile</td><td>Required for dementia support only</td><td>Conditional by program line</td></tr></tbody></table>
+            </div>
+            <div class="stack">
+              <div class="card"><h4>Compact draft fields</h4><div class="form-grid"><div class="field"><label>Service-area gate</label><div class="value">County + drive-time</div></div><div class="field"><label>Walk-in support</label><div class="value">Enabled</div></div><div class="field"><label>Provisional admit</label><div class="value">Private pay only</div></div><div class="field"><label>Shared waitlist</label><div class="value">By program group</div></div></div></div>
+              <div class="ai-panel"><h4>AI assistance on customization</h4><ul><li>Suggests splitting “service access notes” into stairs, pets, smoker, and locked-entry structured fields.</li><li>Flags that Essex County travel threshold creates 19% denial rate and recommends separate respite-only service radius.</li><li>Recommends payer-source specific closure reasons for “authorization delayed” versus “out of service area”.</li></ul></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="runtime">
+        <div class="section-head"><div class="section-title"><h3>Runtime Use</h3><span>Live home care referral</span></div><small>Case HC-26-1127</small></div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div class="stack">
+              <div class="card"><div class="kicker">Applicant</div><h4 style="margin-top:4px">Maria DeJesus, 69</h4><p>Source: Payer case manager · Program: Dementia Home Support · Requested 28 hours/week · Address: 221 Elmwood Ave, Elizabeth, NJ · Start requested: Jul 30, 2026</p><div class="pill-row" style="margin-top:8px"><span class="status ok">Inside service area</span><span class="status warn">Auth missing</span><span class="status info">Staffing feasibility queued</span></div></div>
+              <table class="table"><thead><tr><th>Section</th><th>Status</th><th>Value</th><th>Impact</th></tr></thead><tbody><tr><td>Identity + address</td><td><span class="status ok">Complete</span></td><td>Verified county + ZIP + apartment</td><td>Passed</td></tr><tr><td>Service access</td><td><span class="status ok">Complete</span></td><td>Second floor, elevator yes, daughter key holder</td><td>Passed</td></tr><tr><td>Payer</td><td><span class="status ok">Verified</span></td><td>AmeriHealth MLTSS active</td><td>Passed</td></tr><tr><td>Authorization</td><td><span class="status risk">Missing</span></td><td>Pending from payer CM</td><td>Blocks activation</td></tr><tr><td>Caregiver match</td><td><span class="status warn">Open</span></td><td>Spanish-speaking aide preference</td><td>Blocks staffing closeout</td></tr></tbody></table>
+            </div>
+            <div class="stack">
+              <div class="ai-panel"><h4>AI runtime assist</h4><ul><li>Summarized payer fax and prefilled member identifiers.</li><li>Detected bilingual need from caregiver notes and recommended Spanish-speaking memory-trained aide pool.</li><li>Suggested next action: create provisional private-pay backup offer only if family accepts non-covered starter hours.</li></ul></div>
+              <div class="card"><h4>Queue progression</h4><div class="timeline"><div class="timeline-row"><span class="timeline-mark done"></span><div><strong>New referral</strong><div class="small muted">Jul 27, 2026 10:08 AM</div></div><span class="status ok">Done</span></div><div class="timeline-row"><span class="timeline-mark done"></span><div><strong>Eligibility review</strong><div class="small muted">Service area and payer active</div></div><span class="status ok">Done</span></div><div class="timeline-row"><span class="timeline-mark active"></span><div><strong>Authorization readiness</strong><div class="small muted">Due 4:00 PM today</div></div><span class="status risk">Blocked</span></div><div class="timeline-row"><span class="timeline-mark"></span><div><strong>Staffing feasibility</strong><div class="small muted">Waiting on auth + language match</div></div><span class="status info">Queued</span></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

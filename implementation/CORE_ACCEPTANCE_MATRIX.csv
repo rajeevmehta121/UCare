@@ -1,0 +1,19 @@
+Area,Requirement,CurrentStatus,Evidence,NextAction
+Governance,Release 0 contract adopted,Pass,"Docs/Design/CORE_RELEASE_0_PRODUCTION_IMPLEMENTATION_CONTRACT.md referenced by AGENTS.md and CORE_IMPLEMENTATION_STATE.md",Maintain
+Preservation,Existing Angular app extended in place,Pass,"UI/ application preserved and modified incrementally",Maintain
+Preservation,Existing API preserved in place,Pass,"API/ application builds successfully",Maintain
+Shell,Compact ERP shell available,Pass,"Angular shell with top bar, side nav, page header, summary surfaces",Refine density further only when needed
+Auth,Login/forgot password/register company functional,Pass,"Existing auth pages and API endpoints",Add deeper acceptance tests later
+Context,Tenant and facility context switching available,Pass,"Topbar and app state support persona/tenant/facility switching",Harden persistence and draft carry-over
+Access,Effective permission evaluation available,Pass,"AccessService and current guarded screens",Expand traceability and toxic-combination handling
+Company,Flat facility directory available,Pass,"Company page facility list and facility workspace",Add compare/export/favorites later
+Facility,Facility setup supports organization/type/location/program context,Partial,"Current company page supports organization/type/location/capacity/capabilities",Add deactivation dependency checks
+Workflow,Workflow detail and actions available,Pass,"Workflow routes and actions in UI/API",Add more Release 0 traceability
+Drafts,Universal draft foundation exists,Pass,"DraftService and save-state behavior present",Broaden into more core surfaces
+Configuration,Template validate/publish flow exists,Pass,"Template setup and intake config publish flows",Add inspector and promotion controls
+Notifications,Notification surfaces exist,Partial,"Seeded notification-related screens and communication panels",Need stronger Release 0 admin/runtime framing
+Documents,Document/storage seeded flows exist,Partial,"Document/storage mock surfaces present",Need abstraction and contract docs
+Audit,Audit feed exists,Pass,"MockDataService/API expose audit events",Add explicit admin audit surface if needed
+Testing,UI CI tests pass,Pass,"npm run test:ci = 9/9 pass",Broaden coverage for Release 0 acceptance
+Testing,API baseline build passes,Pass,"dotnet build success",Add API test suite later
+

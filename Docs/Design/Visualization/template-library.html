@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UCare Template Library</title>
+  <link rel="stylesheet" href="visualization.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">UC</div><div><h1>UCare</h1><small>Server Template Library</small></div></div>
+      <div class="nav-group">
+        <div class="nav-title">Flow</div>
+        <a class="nav-item" href="flow-index.html"><span>Flow Index</span><span>Start</span></a>
+        <a class="nav-item active" href="template-library.html"><span>1. Template Library</span><span>Server</span></a>
+        <a class="nav-item" href="template-import.html"><span>2. Import to Facility</span><span>Next</span></a>
+      </div>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <div class="context">
+          <span class="context-pill"><strong>Ownership</strong> Server</span>
+          <span class="context-pill"><strong>User Job</strong> Pick a starting template</span>
+        </div>
+      </div>
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h2>Server Template Library</h2>
+            <p>Library on the left, chosen template in the center, detail drawer on the right.</p>
+          </div>
+        </div>
+
+        <div class="workflow-shell">
+          <div class="rail">
+            <div class="rail-panel">
+              <div class="panel-head"><h4>Template List</h4><small class="muted">22 server presets</small></div>
+              <div class="panel-body">
+                <div class="search-like">Search facility type, template, rule focus...</div>
+                <div class="picker-list">
+                  <div class="picker-item active"><h5>Adult Day - Standard Community v3.2</h5><p>Adult Day · 5 sources · 12 evidence rules</p></div>
+                  <div class="picker-item"><h5>Adult Day Minimal Quick Start v2.3</h5><p>Adult Day · lower friction · 8 evidence rules</p></div>
+                  <div class="picker-item"><h5>Memory Support - Enhanced Safety v2.9</h5><p>Adult Day + Memory · safety-first</p></div>
+                  <div class="picker-item"><h5>Home Care - Authorization Aware v4.4</h5><p>Home Care · payer + address fit</p></div>
+                  <div class="picker-item"><h5>ABA - Auth and Staffing Ready v5.0</h5><p>ABA · BCBA + auth + staffing</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas">
+            <div class="canvas-panel">
+              <div class="panel-head"><h4>Selected Template</h4><small class="muted">Server-owned preset</small></div>
+              <div class="panel-body">
+                <div class="workflow-steps">
+                  <span class="workflow-step active">Choose</span>
+                  <span class="workflow-step">Compare</span>
+                  <span class="workflow-step">Import</span>
+                </div>
+                <div class="task-card">
+                  <div class="kicker">Current selection</div>
+                  <h4>Adult Day - Standard Community v3.2</h4>
+                  <p class="tight muted small">For adult day centers handling family, physician, hospital, web, and walk-in referrals.</p>
+                  <div class="inline-metrics">
+                    <span class="mini-stat"><strong>5</strong> sources</span>
+                    <span class="mini-stat"><strong>7</strong> stages</span>
+                    <span class="mini-stat"><strong>12</strong> evidence rules</span>
+                    <span class="mini-stat"><strong>11</strong> protected rules</span>
+                  </div>
+                  <div class="action-row">
+                    <a class="button primary" href="template-import.html">Import to Facility</a>
+                    <button class="button">Compare Another</button>
+                  </div>
+                </div>
+                <div class="task-card">
+                  <h4>What this template covers</h4>
+                  <table class="table">
+                    <thead><tr><th>Group</th><th>Included</th><th>Why</th></tr></thead>
+                    <tbody>
+                      <tr><td>Sources</td><td>Family, physician, hospital, web, walk-in</td><td>Mixed intake channels</td></tr>
+                      <tr><td>Evidence</td><td>Caregiver, meds, diet, transport, payer</td><td>Safe day participation</td></tr>
+                      <tr><td>Movement</td><td>Screening, evidence, transport, admit</td><td>Operationally clear</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="drawer">
+            <div class="drawer-panel">
+              <div class="panel-head"><h4>Detail Drawer</h4><small class="muted">Secondary context</small></div>
+              <div class="panel-body">
+                <div class="card">
+                  <h4>Best fit</h4>
+                  <p>Programs with front-desk intake, family-led onboarding, transport coordination, and moderate nursing review.</p>
+                </div>
+                <div class="card">
+                  <h4>Protected server rules</h4>
+                  <p class="small muted">Decision gates, transport fallback policy, county-funded denial set, and audit severity rules stay protected unless explicitly overridden after import.</p>
+                </div>
+                <div class="ai-panel">
+                  <h4>AI library assist</h4>
+                  <ul>
+                    <li>Suggests closest template based on facility type and program type.</li>
+                    <li>Highlights templates with lower initial setup burden.</li>
+                    <li>Warns when selected template is likely over-configured for the target site.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

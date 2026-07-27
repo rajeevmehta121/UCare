@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UCare IDD HCBS Intake</title><link rel="stylesheet" href="visualization.css"></head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">UC</div><div><h1>UCare</h1><small>IDD / HCBS Visualization</small></div></div>
+    <div class="nav-group"><div class="nav-title">Views</div><a class="nav-item active" href="#template"><span>Template</span><span>Preset</span></a><a class="nav-item" href="#customization"><span>Customization</span><span>Edit</span></a><a class="nav-item" href="#runtime"><span>Runtime</span><span>Live case</span></a></div>
+    <div class="nav-group"><div class="nav-title">Other Types</div><a class="nav-item" href="home-care.html"><span>Home Care</span><span>Prev</span></a><a class="nav-item" href="aba.html"><span>ABA</span><span>Next</span></a></div>
+  </aside>
+  <main class="content">
+    <div class="topbar"><div class="context"><span class="context-pill"><strong>Facility</strong> SUN-06 Community Support Hub</span><span class="context-pill"><strong>Program</strong> Day Habilitation + Community Access</span></div><div class="top-actions"><a class="button" href="index.html">All Visualizations</a><button class="button primary">Create Referral</button></div></div>
+    <div class="page">
+      <div class="page-head"><div><h2>IDD / HCBS Intake</h2><p>Waiver-aware intake with guardianship, person-centered preferences, support needs, service coordination, and funding readiness.</p></div></div>
+      <div class="summary-strip"><div class="metric"><label>Waiver Templates</label><strong>3</strong></div><div class="metric"><label>Guardianship Rules</label><strong>Active</strong></div><div class="metric"><label>Person-centered Sections</label><strong>8</strong></div><div class="metric"><label>SC Coordination</label><strong>Required</strong></div><div class="metric"><label>AI Summary</label><strong>Needs profile</strong></div><div class="metric"><label>Waitlist</label><strong>Priority scored</strong></div></div>
+      <section class="section" id="template">
+        <div class="section-head"><div class="section-title"><h3>Template</h3><span>Server template library with waiver and support coordination logic</span></div><small>Server presets → import to SUN-06 facility draft</small></div>
+        <div class="section-body stack">
+          <div class="grid-3"><div class="card"><h4>Server library</h4><p>Global templates: Day Habilitation, Community Participation, Respite, Behavior-Support Intensive.</p></div><div class="card"><h4>Import target</h4><p>Import into `SUN-06 / Day Habilitation + Community Access` creates local draft `SUN-06-INT-IDD-0009`.</p></div><div class="card"><h4>Ownership</h4><p>Support coordination and local funding nuances are edited on the facility draft, not on the server template.</p></div></div>
+          <div class="hero hero-grid"><div><div class="kicker">Server Template Chosen</div><h3 class="tight">IDD / HCBS Intake - Waiver Managed</h3><p>Designed for day habilitation, community participation, respite, and family support with service coordinator touchpoints and person-centered preference capture.</p><div class="pill-row" style="margin-top:10px"><span class="chip"><strong>Program fit</strong> HCBS day/community</span><span class="chip"><strong>Version</strong> v4.1</span><span class="chip"><strong>Priority</strong> scored waitlist</span></div></div><div class="card"><h4>Preset includes</h4><p>Waiver eligibility, guardianship, support needs, behavior/medical supports, service coordination review, transportation, and offer-history-aware waitlist.</p></div></div>
+          <table class="table"><thead><tr><th>Preset section</th><th>Example fields</th><th>Use</th></tr></thead><tbody><tr><td>Person-centered preferences</td><td>preferred activities, sensory triggers, communication style</td><td>Service fit</td></tr><tr><td>Guardianship + representative</td><td>guardian name, legal authority, signed consent status</td><td>Legal readiness</td></tr><tr><td>Waiver / funding</td><td>waiver type, support coordinator, funding start</td><td>Activation gate</td></tr><tr><td>Support profile</td><td>behavior supports, medical supports, 1:1 need, transport level</td><td>Capacity and staffing fit</td></tr></tbody></table>
+        </div>
+      </section>
+      <section class="section" id="customization">
+        <div class="section-head"><div class="section-title"><h3>Customization</h3><span>Editing imported SUN-06 facility draft</span></div><small>Profile + movement shown on local draft</small></div>
+        <div class="section-body">
+          <div class="step-row"><span class="step-pill active">1 Profile</span><span class="step-pill">2 Sources</span><span class="step-pill">3 Evidence</span><span class="step-pill">4 Movement</span><span class="step-pill">5 Publish</span></div>
+          <div class="grid-2">
+            <div class="stack">
+              <div class="card"><div class="form-grid"><div class="field"><label>First-contact mode</label><div class="value">Mixed</div></div><div class="field"><label>Portal mode</label><div class="value">Family self-serve + service coordinator</div></div><div class="field"><label>Waitlist scoring</label><div class="value">Priority factors enabled</div></div><div class="field"><label>Multi-program request</label><div class="value">Allowed</div></div></div></div>
+              <table class="table"><thead><tr><th>Movement stage</th><th>Gate</th><th>Owner</th><th>Escalation</th></tr></thead><tbody><tr><td>Screening</td><td>Minimum demographics + requested service</td><td>Access coordinator</td><td>24h</td></tr><tr><td>Funding readiness</td><td>Waiver or county funding path identified</td><td>Benefits specialist</td><td>48h</td></tr><tr><td>Support fit review</td><td>Behavior/medical support profile complete</td><td>Clinical lead</td><td>72h</td></tr><tr><td>Waitlist / offer</td><td>Priority score generated</td><td>Program director</td><td>7d</td></tr></tbody></table>
+            </div>
+            <div class="stack">
+              <div class="ai-panel"><h4>AI assistance on customization</h4><ul><li>Recommends separating “guardian contact” from “authorized signature holder” because 14% of current cases differ.</li><li>Suggests making support-coordinator contact required before waitlist placement, not only before activation.</li><li>Flags that high medical-support needs should route to clinical lead before funding readiness closes.</li></ul></div>
+              <div class="card"><h4>Reason catalogs in use</h4><div class="pill-row"><span class="chip"><strong>Waitlist hold</strong> family pending, funding pending, site preference</span><span class="chip"><strong>Denial</strong> out of scope, funding mismatch, support mismatch</span><span class="chip"><strong>Closure</strong> withdrew, admitted elsewhere, incomplete packet</span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="runtime">
+        <div class="section-head"><div class="section-title"><h3>Runtime Use</h3><span>Live HCBS intake case</span></div><small>Case IDD-26-0542</small></div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div class="stack">
+              <div class="card"><div class="kicker">Applicant</div><h4 style="margin-top:4px">Jeremiah Ortiz, 23</h4><p>Source: Service coordinator portal · Requested services: Day habilitation + community outings · Guardian: mother, Ana Ortiz · Waiver: Supports Program pending annual renewal</p><div class="pill-row" style="margin-top:8px"><span class="status info">Funding readiness open</span><span class="status ok">Support fit reviewed</span><span class="status warn">Guardian signature pending</span></div></div>
+              <table class="table"><thead><tr><th>Section</th><th>Status</th><th>Value</th><th>Impact</th></tr></thead><tbody><tr><td>Person-centered preferences</td><td><span class="status ok">Complete</span></td><td>Prefers morning groups, quiet transition spaces</td><td>Used in fit review</td></tr><tr><td>Guardianship</td><td><span class="status warn">Pending</span></td><td>Guardian identified, consent not signed</td><td>Blocks activation</td></tr><tr><td>Funding</td><td><span class="status warn">Open</span></td><td>Waiver renewal under county review</td><td>Blocks final admit</td></tr><tr><td>Support profile</td><td><span class="status ok">Complete</span></td><td>1:3 support ratio, transport required</td><td>Passed</td></tr><tr><td>Waitlist score</td><td><span class="status ok">Calculated</span></td><td>84 / 100 priority</td><td>Offer queue rank 3</td></tr></tbody></table>
+            </div>
+            <div class="stack">
+              <div class="ai-panel"><h4>AI runtime assist</h4><ul><li>Condensed long coordinator narrative into structured support preferences.</li><li>Detected guardian signature is the only remaining legal blocker and recommended electronic signature request.</li><li>Suggested early family orientation invite while waiver renewal remains pending.</li></ul></div>
+              <div class="card"><h4>Queue timeline</h4><div class="timeline"><div class="timeline-row"><span class="timeline-mark done"></span><div><strong>Screening</strong><div class="small muted">Portal submission accepted Jul 27, 2026 08:03 AM</div></div><span class="status ok">Done</span></div><div class="timeline-row"><span class="timeline-mark done"></span><div><strong>Support fit review</strong><div class="small muted">Clinical lead confirmed program can support ratio</div></div><span class="status ok">Done</span></div><div class="timeline-row"><span class="timeline-mark active"></span><div><strong>Funding readiness</strong><div class="small muted">Waiver renewal expected within 3 business days</div></div><span class="status warn">Open</span></div><div class="timeline-row"><span class="timeline-mark"></span><div><strong>Activation</strong><div class="small muted">Awaiting funding + guardian signature</div></div><span class="status risk">Blocked</span></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

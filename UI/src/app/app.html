@@ -1,0 +1,288 @@
+<ng-container *ngIf="showShell(); else authRouteOutlet">
+<div class="app-shell" [class.dense]="density() === 'dense'">
+  <cp-app-topbar
+    [personas]="data.db().personas"
+    [tenants]="data.db().tenants"
+    [facilities]="data.facilities()"
+    [personaTenantIds]="data.persona().tenantIds"
+    [selectedPersonaId]="data.selectedPersonaId()"
+    [selectedTenantId]="data.selectedTenantId()"
+    [selectedFacilityId]="data.selectedFacilityId()"
+    [query]="query()"
+    [offline]="data.offline()"
+    [showLogout]="auth.isAuthenticated()"
+    [currentUserLabel]="auth.session()?.displayName || ''"
+    (personaChange)="data.setPersona($event)"
+    (tenantChange)="data.setTenant($event)"
+    (facilityChange)="data.selectedFacilityId.set($event)"
+    (queryChange)="query.set($event)"
+    (offlineToggle)="data.toggleFailure('offline')"
+    (densityToggle)="density.set(density() === 'compact' ? 'dense' : 'compact')"
+    (logout)="auth.logout()"
+  />
+
+  <cp-app-side-nav
+    [screens]="screens"
+    [activeScreenId]="activeScreen()"
+    [currentUserLabel]="auth.session()?.displayName || ''"
+    [tenantCode]="data.tenant().code"
+    [tenantName]="data.tenant().name"
+    [facilityCode]="data.currentFacility().code"
+    [facilityName]="data.currentFacility().name"
+    (screenChange)="activateScreen($event)"
+  />
+
+  <main>
+    <cp-page-header
+      [title]="tableTitle()"
+      [tenantName]="data.tenant().name"
+      [facilityName]="data.currentFacility().name"
+      [demoOnly]="!!data.persona().demoOnly"
+      [primaryAction]="primaryAction()"
+      [saveState]="drafts.saveState()"
+      [saveWarning]="data.offline() || drafts.saveState() !== 'Saved as draft'"
+      [accessAllowed]="accessDecision().allowed"
+      (primaryActionClick)="handlePrimaryAction()"
+    />
+
+    <cp-summary-strip
+      *ngIf="activeScreen() !== 'company'"
+      [participants]="data.screenMetrics().participants"
+      [urgent]="data.screenMetrics().urgent"
+      [facilities]="data.screenMetrics().facilities"
+      [drafts]="data.screenMetrics().drafts"
+      [claimValue]="data.screenMetrics().claimValue"
+      [aiUnavailable]="data.aiUnavailable()"
+      [storageUnavailable]="data.storageUnavailable()"
+    />
+
+    <cp-workflow-detail
+      *ngIf="routedWorkflowRun() as workflowRun; else standardWorkspace"
+      [run]="workflowRun"
+      [access]="accessDecision()"
+      [audit]="audit()"
+      [fieldEdits]="routedWorkflowFieldEdits()"
+      [outcomeOptions]="workflowOutcomeOptions()"
+      (saveDraft)="data.saveWorkflowDraft($event)"
+      (submit)="data.submitWorkflowAction($event)"
+      (advance)="data.advanceWorkflow($event)"
+      (resolveBlocker)="data.resolveWorkflowBlocker($event)"
+    />
+
+    <ng-template #standardWorkspace>
+    <ng-container *ngIf="activeScreen() === 'company'; else standardWorkspaceGrid">
+      <cp-facility-management-panel
+        [facilities]="data.facilities()"
+        [organizations]="tenantOrganizations()"
+        [currentFacility]="data.currentFacility()"
+        [programs]="data.programs()"
+        [participants]="data.participants()"
+        [workItems]="data.work()"
+        [templateSetup]="templateSetup()"
+        [intakeConfiguration]="intakeConfiguration()"
+        [facilityTypeOptions]="facilityTypeOptions()"
+        [access]="accessDecision()"
+        [activeView]="companyFacilityView()"
+        (facilitySelect)="selectCompanyFacility($event)"
+        (viewChange)="openCompanyFacilityView($event)"
+        (facilityTypeChange)="updateCompanyFacilityType($event.facilityId, $event.facilityType)"
+        (definitionChange)="updateCompanyFacilityDefinition($event)"
+        (approveFacility)="approveCompanyFacility($event)"
+        (activateFacility)="activateCompanyFacility($event)"
+      />
+
+      <cp-intake-configuration-panel
+        *ngIf="companyFacilityView() === 'intake' && intakeConfiguration() as intakeConfigurationState"
+        [state]="intakeConfigurationState"
+        [access]="accessDecision()"
+        [publishAccess]="intakePublishAccess()"
+        (toggleChannel)="data.toggleIntakeReferralChannel($event)"
+        (toggleDocument)="data.toggleIntakeRequiredDocument($event)"
+        (toggleDuplicateRule)="data.toggleIntakeDuplicateRule($event)"
+        (toggleStageAutoAdvance)="data.toggleIntakeStageAutoAdvance($event)"
+        (validate)="data.validateIntakeConfiguration()"
+        (publish)="data.publishIntakeConfiguration()"
+      />
+    </ng-container>
+
+    <ng-template #standardWorkspaceGrid>
+    <section class="workspace-grid">
+      <section class="panel main-panel">
+        <div class="toolbar">
+          <strong>{{ tableTitle() }} Queue</strong>
+          <span>{{ records().length }} records · permission revalidated by application service · compact ERP density</span>
+        </div>
+
+        <cp-work-list
+          *ngIf="activeScreen() === 'work'; else recordTable"
+          [items]="filteredWork()"
+          (open)="open($event)"
+          (resolve)="data.resolveWork($event)"
+        />
+
+        <ng-template #recordTable>
+          <cp-data-grid [rows]="$any(records())" (open)="open($event)" />
+        </ng-template>
+      </section>
+
+      <cp-guided-workspace
+        [title]="tableTitle()"
+        [fields]="guidedFields()"
+        [actions]="guidedActions()"
+        [scenario]="scenario()"
+        [access]="accessDecision()"
+        [offline]="data.offline()"
+      />
+
+      <cp-specialized-operations-panel
+        *ngIf="specializedView() as specialized"
+        [view]="specialized"
+        [records]="$any(records())"
+        [access]="accessDecision()"
+      />
+
+      <cp-template-setup-panel
+        *ngIf="activeScreen() === 'configuration' && templateSetup() as setup"
+        [setup]="setup"
+        [templates]="tenantTemplates()"
+        [facility]="data.currentFacility()"
+        [program]="currentProgram()"
+        [access]="accessDecision()"
+        (selectTemplate)="data.selectTemplate($event)"
+        (answerChange)="data.updateTemplateAnswer($event.code, $event.answer)"
+        (togglePack)="data.toggleTemplatePack($event)"
+        (validate)="data.validateTemplateSetup()"
+        (publish)="data.publishTemplateSetup()"
+      />
+
+      <cp-morning-brief-panel
+        *ngIf="activeScreen() === 'analytics' && morningBrief() as brief"
+        [brief]="brief"
+        [access]="accessDecision()"
+        (generate)="data.generateMorningBrief()"
+        (accept)="data.acceptMorningRecommendation($event)"
+        (dismiss)="data.dismissMorningRecommendation($event)"
+        (markIncorrect)="data.markMorningRecommendationIncorrect($event)"
+      />
+
+      <cp-secure-communications-panel
+        *ngIf="activeScreen() === 'notifications'"
+        [threads]="secureThreads()"
+        [access]="accessDecision()"
+        (preview)="data.previewSecureMessage($event)"
+        (send)="data.sendSecureMessage($event)"
+      />
+
+      <cp-partner-requests-panel
+        *ngIf="activeScreen() === 'partners'"
+        [requests]="partnerRequests()"
+        [access]="accessDecision()"
+        (accept)="data.acceptPartnerRequest($event)"
+        (clarify)="data.requestPartnerClarification($event)"
+        (reconcile)="data.reconcilePartnerInvoice($event)"
+      />
+
+      <cp-family-portal-panel
+        *ngIf="activeScreen() === 'family' && familyPortal() as portal"
+        [portal]="portal"
+        [access]="accessDecision()"
+        (dependentChange)="data.selectFamilyDependent($event)"
+        (sign)="data.signFamilyForm($event)"
+        (submitFeedback)="data.submitFamilyFeedback($event)"
+        (requestSharing)="data.requestFamilySharing($event)"
+      />
+
+      <cp-admin-access-panel
+        *ngIf="activeScreen() === 'admin'"
+        [profiles]="adminAccessProfiles()"
+        [access]="accessDecision()"
+        (preview)="data.previewAdminAccess($event)"
+        (revokeSession)="data.revokeAdminSession($event.profileId, $event.sessionId)"
+        (roleChange)="data.requestAdminRoleChange($event.profileId, $event.roleBundle)"
+      />
+
+      <cp-participant-management-panel
+        *ngIf="activeScreen() === 'participants' && participantManagement() as participantManagementState"
+        [state]="participantManagementState"
+        [access]="accessDecision()"
+        (selectParticipant)="data.selectParticipantWorkspace($event)"
+        (queueMerge)="data.queueParticipantMerge($event)"
+        (refreshAuthority)="data.refreshRelationshipAuthority($event)"
+      />
+
+      <cp-billing-workbench-panel
+        *ngIf="activeScreen() === 'billing' && billingWorkbench() as billingWorkbenchState"
+        [state]="billingWorkbenchState"
+        [access]="accessDecision()"
+        (queueBlocker)="data.queueBillingBlocker($event)"
+        (simulateAppeal)="data.simulateDenialAppeal($event)"
+      />
+
+      <cp-screen-acceptance-panel [spec]="screenSpec()" [access]="accessDecision()" />
+
+      <cp-page-family-navigator [items]="pageFamilyItems()" (open)="openPageFamily($event)" />
+
+      <cp-workflow-runbook
+        [runs]="workflowRuns()"
+        (openDetail)="openWorkflow($event)"
+        (advance)="data.advanceWorkflow($event)"
+        (resolveBlocker)="data.resolveWorkflowBlocker($event)"
+      />
+
+      <cp-resilience-panel
+        [storageItems]="storageItems()"
+        [aiJobs]="aiVoiceJobs()"
+        [failureSimulation]="data.failureSimulation()"
+        [activeFailureLabels]="data.activeFailureLabels()"
+      />
+
+      <cp-control-panel
+        [access]="accessDecision()"
+        [scenario]="scenario()"
+        [scenarios]="data.db().scenarios"
+        [scenarioId]="selectedScenarioId()"
+        [tenantId]="data.selectedTenantId()"
+        [drafts]="screenDrafts()"
+        [draftStorageStatus]="drafts.storageStatus()"
+        [localDraftCount]="drafts.localDraftCount()"
+        [queuedSyncCount]="drafts.queuedSyncCount()"
+        [conflictCount]="drafts.conflictCount()"
+        [audit]="audit()"
+        [programs]="data.programs()"
+        [failureSimulation]="data.failureSimulation()"
+        [persona]="data.persona()"
+        [activeFailureLabels]="data.activeFailureLabels()"
+        (scenarioChange)="selectedScenarioId.set($event)"
+        (open)="open($any($event))"
+        (createDraft)="createLocalDraft()"
+        (createConflict)="createConflictDraft()"
+        (resolveConflicts)="drafts.resolveConflicts()"
+        (syncDrafts)="drafts.syncLocalDrafts()"
+        (toggleFailure)="data.toggleFailure($event)"
+      />
+    </section>
+    </ng-template>
+    </ng-template>
+  </main>
+
+  <cp-detail-drawer
+    *ngIf="selectedRecord() as record"
+    [record]="record"
+    [title]="drawerTitle(record)"
+    [subtitle]="drawerSubtitle(record)"
+    [alerts]="drawerAlerts(record)"
+    [authority]="drawerAuthority(record)"
+    [status]="drawerStatus(record)"
+    [scenario]="scenario()"
+    [access]="accessDecision()"
+    [offline]="data.offline()"
+    [primaryAction]="isWorkItem(record) ? record.action : primaryAction()"
+    (close)="closeDrawer()"
+  />
+  <router-outlet />
+</div>
+</ng-container>
+
+<ng-template #authRouteOutlet>
+  <router-outlet />
+</ng-template>

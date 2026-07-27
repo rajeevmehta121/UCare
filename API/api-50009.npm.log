@@ -1,0 +1,14 @@
+
+> start
+> dotnet run --project UCare.Api.csproj --urls http://127.0.0.1:50009
+
+Using launch settings from Properties\launchSettings.json...
+Building...
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:50009
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Projects\UCare\API

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UCare Assisted Living Memory Intake</title><link rel="stylesheet" href="visualization.css"></head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">UC</div><div><h1>UCare</h1><small>Assisted Living / Memory</small></div></div>
+    <div class="nav-group"><div class="nav-title">Views</div><a class="nav-item active" href="#template"><span>Template</span><span>Preset</span></a><a class="nav-item" href="#customization"><span>Customization</span><span>Edit</span></a><a class="nav-item" href="#runtime"><span>Runtime</span><span>Live case</span></a></div>
+    <div class="nav-group"><div class="nav-title">Other Types</div><a class="nav-item" href="aba.html"><span>ABA</span><span>Prev</span></a><a class="nav-item" href="index.html"><span>Index</span><span>Done</span></a></div>
+  </aside>
+  <main class="content">
+    <div class="topbar"><div class="context"><span class="context-pill"><strong>Facility</strong> SUN-08 Riverside Assisted Living</span><span class="context-pill"><strong>Program</strong> Assisted Living + Secured Memory</span></div><div class="top-actions"><a class="button" href="index.html">All Visualizations</a><button class="button primary">Create Referral</button></div></div>
+    <div class="page">
+      <div class="page-head"><div><h2>Assisted Living / Memory Care Admissions Intake</h2><p>Resident suitability, family coordination, financial readiness, room fit, care-level review, and move-in activation in one admissions workspace.</p></div></div>
+      <div class="summary-strip"><div class="metric"><label>Lead Sources</label><strong>6</strong></div><div class="metric"><label>Room Fit Review</label><strong>Required</strong></div><div class="metric"><label>Financial Gate</label><strong>Before deposit</strong></div><div class="metric"><label>Move-In Tasks</label><strong>13</strong></div><div class="metric"><label>AI Assist</label><strong>Clinical + financial summary</strong></div><div class="metric"><label>Avg Move-In Cycle</label><strong>5.8 days</strong></div></div>
+      <section class="section" id="template">
+        <div class="section-head"><div class="section-title"><h3>Template</h3><span>Server template library for residential admissions</span></div><small>Server presets → import to SUN-08 facility draft</small></div>
+        <div class="section-body stack">
+          <div class="grid-3"><div class="card"><h4>Server library</h4><p>Global templates: Assisted Living, Secured Memory, Hospital-to-Residence, Advisor-Lead Heavy.</p></div><div class="card"><h4>Import target</h4><p>Import into `SUN-08 / Assisted Living + Secured Memory` creates local draft `SUN-08-INT-AL-0006`.</p></div><div class="card"><h4>Ownership</h4><p>Financial, room-fit, and move-in gates are customized locally after import while preserving server preset lineage.</p></div></div>
+          <div class="hero hero-grid"><div><div class="kicker">Server Template Chosen</div><h3 class="tight">Residential Admissions - Suitability and Move-In Ready</h3><p>Combines referral/lead capture with resident suitability review, financial verification, care level fit, room assignment, and move-in checklist activation.</p><div class="pill-row" style="margin-top:10px"><span class="chip"><strong>Tracks</strong> AL + memory</span><span class="chip"><strong>Version</strong> v3.5</span><span class="chip"><strong>Protected</strong> financial + clinical signoff</span></div></div><div class="card"><h4>Key distinction</h4><p>Separates “right fit clinically” from “can move in financially and operationally,” which most generic CRM-style workflows blur.</p></div></div>
+          <div class="grid-3"><div class="card"><h4>Sources</h4><p>Family, hospital liaison, physician, senior advisor, website lead, internal transfer.</p></div><div class="card"><h4>Evidence</h4><p>Face sheet, care needs, diagnosis, payer/financial plan, representative, room preference, move-in date.</p></div><div class="card"><h4>Stages</h4><p>Lead → suitability → financial → room fit → move-in ready → active resident</p></div></div>
+        </div>
+      </section>
+      <section class="section" id="customization">
+        <div class="section-head"><div class="section-title"><h3>Customization</h3><span>Editing imported SUN-08 residential draft</span></div><small>Template lineage preserved; edits are facility-local</small></div>
+        <div class="section-body">
+          <div class="step-row"><span class="step-pill">1 Profile</span><span class="step-pill">2 Sources</span><span class="step-pill">3 Evidence</span><span class="step-pill active">4 Movement</span><span class="step-pill">5 Publish</span></div>
+          <div class="grid-2">
+            <div class="stack">
+              <table class="table"><thead><tr><th>Stage</th><th>Owner</th><th>Blockers</th><th>Exit to</th></tr></thead><tbody><tr><td><strong>Suitability review</strong></td><td>Wellness nurse</td><td>Care-level mismatch, unmanaged behaviors</td><td>Financial review</td></tr><tr><td><strong>Financial readiness</strong></td><td>Admissions finance</td><td>Payer/contract missing, deposit unresolved</td><td>Room fit</td></tr><tr><td><strong>Room fit</strong></td><td>Residence director</td><td>Room type unavailable, supervision mismatch</td><td>Move-in ready</td></tr><tr><td><strong>Move-in ready</strong></td><td>Admissions coordinator</td><td>Missing docs, move-in tasks open</td><td>Active resident</td></tr></tbody></table>
+              <div class="card"><h4>Current draft choices</h4><div class="form-grid"><div class="field"><label>Memory-care direct web leads</label><div class="value">Allowed - prequalification only</div></div><div class="field"><label>Deposit gate</label><div class="value">Before room hold</div></div><div class="field"><label>Waitlist</label><div class="value">By room type</div></div><div class="field"><label>Family completion</label><div class="value">Yes</div></div></div></div>
+            </div>
+            <div class="stack">
+              <div class="ai-panel"><h4>AI assistance on customization</h4><ul><li>Recommends a distinct denial reason for “needs exceed secured memory staffing model”.</li><li>Flags that room fit and move-in ready both ask for move-in date; suggests one shared field with stage-level ownership.</li><li>Suggests making representative financial signoff required before room hold for private-pay memory placements.</li></ul></div>
+              <div class="card"><h4>Runtime-oriented fields controlled here</h4><p class="small muted">Room preference, care-level notes, family decision maker, deposit status, hospital discharge target, move-in checklist, and post-admit handoff all use this configuration.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="runtime">
+        <div class="section-head"><div class="section-title"><h3>Runtime Use</h3><span>Live assisted living admission</span></div><small>Case AL-26-0221</small></div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div class="stack">
+              <div class="card"><div class="kicker">Prospective resident</div><h4 style="margin-top:4px">Margaret Flynn, 86</h4><p>Source: Family + senior advisor · Requested setting: Secured memory suite · Hospital discharge target: Aug 1, 2026 · Financial plan: private pay + LTC rider</p><div class="pill-row" style="margin-top:8px"><span class="status ok">Clinical fit yes</span><span class="status warn">Deposit pending</span><span class="status info">Room hold possible</span></div></div>
+              <table class="table"><thead><tr><th>Section</th><th>Status</th><th>Value</th><th>Impact</th></tr></thead><tbody><tr><td>Suitability</td><td><span class="status ok">Approved</span></td><td>Needs cueing, secured memory appropriate</td><td>Passed</td></tr><tr><td>Financial readiness</td><td><span class="status warn">Open</span></td><td>LTC rider verification complete, deposit not posted</td><td>Blocks final room assignment</td></tr><tr><td>Representative</td><td><span class="status ok">Complete</span></td><td>Son is financial POA, daughter clinical contact</td><td>Passed</td></tr><tr><td>Room fit</td><td><span class="status ok">Ready</span></td><td>Suite M-14 available, near quiet corridor</td><td>Passed</td></tr><tr><td>Move-in tasks</td><td><span class="status warn">Open</span></td><td>Medication reconciliation and transport pickup still open</td><td>Blocks activation</td></tr></tbody></table>
+            </div>
+            <div class="stack">
+              <div class="ai-panel"><h4>AI runtime assist</h4><ul><li>Summarized hospital packet and matched resident needs to memory neighborhood criteria.</li><li>Highlighted quiet-corridor preference from daughter notes and aligned it with available suite M-14.</li><li>Suggested next action: request deposit completion and trigger move-in checklist compression for hospital target date.</li></ul></div>
+              <div class="card"><h4>Timeline</h4><div class="timeline"><div class="timeline-row"><span class="timeline-mark done"></span><div><strong>Lead captured</strong><div class="small muted">Jul 25, 2026</div></div><span class="status ok">Done</span></div><div class="timeline-row"><span class="timeline-mark done"></span><div><strong>Suitability review</strong><div class="small muted">Wellness nurse approved</div></div><span class="status ok">Done</span></div><div class="timeline-row"><span class="timeline-mark active"></span><div><strong>Financial readiness</strong><div class="small muted">Deposit due by Jul 28, 2026</div></div><span class="status warn">Open</span></div><div class="timeline-row"><span class="timeline-mark"></span><div><strong>Move-in ready</strong><div class="small muted">Checklist 10/13 complete</div></div><span class="status info">Queued</span></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>
