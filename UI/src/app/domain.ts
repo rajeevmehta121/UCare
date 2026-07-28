@@ -162,6 +162,12 @@ export interface TemplateSetupState {
   facilityId: EntityId;
   programId: EntityId;
   selectedTemplateId: EntityId;
+  sourceTemplateId?: EntityId;
+  draftOrigin: 'template-import' | 'blank';
+  draftVersion: number;
+  publishedVersion?: number;
+  importedAt?: string;
+  importedBy?: EntityId;
   answers: TemplateSetupAnswer[];
   availablePacks: string[];
   selectedPacks: string[];
@@ -207,6 +213,13 @@ export interface IntakeConfigurationState {
   facilityId: EntityId;
   facilityTypeLabel: string;
   intakeTemplate: string;
+  sourceTemplateId?: EntityId;
+  draftOrigin: 'template-import' | 'blank';
+  draftVersion: number;
+  publishedVersion?: number;
+  publishedAt?: string;
+  importedAt?: string;
+  importedBy?: EntityId;
   moduleStatus: 'draft' | 'validated' | 'published';
   requiredSections: IntakeRequiredSection[];
   referralChannels: IntakeReferralChannel[];

@@ -13,23 +13,102 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
 
     .facility-management-shell {
       display: grid;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .shell-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .shell-title {
+      display: grid;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .shell-title strong {
+      color: #18314f;
+      font-size: 14px;
+    }
+
+    .shell-title small {
+      color: #5d7390;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .shell-summary-band {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(110px, 1fr));
       gap: 6px;
-      margin-bottom: 6px;
+      min-width: 0;
+    }
+
+    .shell-summary-chip {
+      min-width: 0;
+      min-height: 56px;
+      border: 1px solid #d9e4f2;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #f3f8ff 100%);
+      padding: 7px 10px;
+      display: grid;
+      gap: 2px;
+      box-shadow: 0 10px 24px rgba(30, 41, 59, 0.06);
+    }
+
+    .shell-summary-chip span,
+    .shell-summary-chip small {
+      color: #61758a;
+      font-size: 10px;
+    }
+
+    .shell-summary-chip strong {
+      color: #18283a;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .shell-summary-chip:nth-child(1) {
+      background: linear-gradient(180deg, #ffffff 0%, #eef6ff 100%);
+      border-color: #cfe1f5;
+      box-shadow: inset 0 3px 0 #5b8ec9, 0 10px 24px rgba(30, 41, 59, 0.06);
+    }
+
+    .shell-summary-chip:nth-child(2) {
+      background: linear-gradient(180deg, #ffffff 0%, #f2fbfb 100%);
+      border-color: #cfe9e6;
+      box-shadow: inset 0 3px 0 #46a39f, 0 10px 24px rgba(30, 41, 59, 0.06);
+    }
+
+    .shell-summary-chip:nth-child(3) {
+      background: linear-gradient(180deg, #ffffff 0%, #fff7ef 100%);
+      border-color: #efd9bf;
+      box-shadow: inset 0 3px 0 #d3893f, 0 10px 24px rgba(30, 41, 59, 0.06);
+    }
+
+    .shell-summary-chip:nth-child(4) {
+      background: linear-gradient(180deg, #ffffff 0%, #f4f1ff 100%);
+      border-color: #ddd4f7;
+      box-shadow: inset 0 3px 0 #7b69c6, 0 10px 24px rgba(30, 41, 59, 0.06);
     }
 
     .facility-layout {
       display: grid;
-      grid-template-columns: 308px minmax(0, 1fr);
-      gap: 6px;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 8px;
       align-items: start;
     }
 
     .panel-card {
       min-width: 0;
-      border: 1px solid #d7e1ee;
-      border-radius: 6px;
-      background: #fff;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      border: 1px solid #dbe5f2;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #f9fbfe 100%);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
     }
 
     .panel-header {
@@ -37,10 +116,22 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      min-height: 30px;
-      padding: 0 8px;
+      min-height: 34px;
+      padding: 0 10px;
       border-bottom: 1px solid #e7edf4;
-      background: #fbfcfe;
+      background: linear-gradient(180deg, #fcfdff 0%, #f3f7fc 100%);
+      position: relative;
+    }
+
+    .panel-header::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #4f83bf 0%, #6fd2c3 100%);
+      opacity: .9;
     }
 
     .panel-header b {
@@ -56,83 +147,138 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
 
     .facility-list-panel {
       overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(248,251,255,0.98) 100%),
+        radial-gradient(circle at top left, rgba(42, 102, 157, 0.06), transparent 35%);
     }
 
     .facility-search {
-      padding: 6px 8px;
+      padding: 8px 10px 6px;
       border-bottom: 1px solid #e7edf4;
     }
 
     .facility-search input {
       width: 100%;
-      height: 28px;
+      height: 30px;
       border: 1px solid #d7e1ee;
-      border-radius: 5px;
-      background: #fff;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
       padding: 0 8px;
       font: inherit;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
     }
 
     .facility-filters {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 110px 96px;
-      gap: 4px;
-      padding: 0 8px 6px;
+      gap: 5px;
+      padding: 0 10px 8px;
       border-bottom: 1px solid #e7edf4;
     }
 
     .facility-filters select {
       width: 100%;
-      height: 28px;
+      height: 30px;
       border: 1px solid #d7e1ee;
-      border-radius: 5px;
-      background: #fff;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
       padding: 0 6px;
       font: inherit;
       font-size: 11px;
       color: #203247;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .directory-caption {
+      padding: 0 10px 8px;
+      color: #5d7390;
+      font-size: 11px;
+      border-bottom: 1px solid #e7edf4;
+      background: linear-gradient(180deg, rgba(244, 248, 252, 0.9) 0%, rgba(250, 252, 255, 0.9) 100%);
     }
 
     .facility-list {
       display: grid;
-      gap: 0;
+      gap: 6px;
+      padding: 8px;
       max-height: calc(100vh - 240px);
       overflow: auto;
+      background: linear-gradient(180deg, rgba(248, 251, 255, 0.65) 0%, rgba(244, 248, 252, 0.35) 100%);
     }
 
     .facility-row {
       width: 100%;
       display: grid;
-      gap: 4px;
-      padding: 8px;
-      border: 0;
-      border-bottom: 1px solid #e7edf4;
-      background: #fff;
+      gap: 7px;
+      padding: 10px 11px;
+      border: 1px solid #e4ebf4;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #f9fbfe 100%);
       text-align: left;
       cursor: pointer;
+      overflow: hidden;
+      transition: background .15s ease, transform .15s ease, box-shadow .15s ease, border-color .15s ease;
     }
 
     .facility-row:hover {
-      background: #f8fbff;
+      border-color: #c8d8eb;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(36, 91, 143, 0.08);
     }
 
     .facility-row.active {
-      background: #f0fcfa;
-      box-shadow: inset 3px 0 0 #6fd2c3;
+      border-color: #8ddfce;
+      background:
+        linear-gradient(180deg, #f6fffd 0%, #eefcf8 100%),
+        linear-gradient(90deg, rgba(111, 210, 195, 0.06), transparent);
+      box-shadow: inset 3px 0 0 #6fd2c3, 0 12px 24px rgba(58, 145, 132, 0.12);
+    }
+
+    .facility-row:focus-visible {
+      outline: 2px solid rgba(36, 91, 143, 0.35);
+      outline-offset: 2px;
     }
 
     .facility-row-top {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      gap: 6px;
-      align-items: center;
+      grid-template-columns: 20px minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: start;
     }
 
-    .row-select {
-      width: 14px;
-      height: 14px;
+    .compare-toggle {
+      width: 18px;
+      height: 18px;
       margin: 0;
-      accent-color: #245b8f;
+      padding: 0;
+      border: 1px solid #c9d7e8;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f8fc 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.8);
+    }
+
+    .compare-toggle span {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: transparent;
+      transition: background .15s ease, transform .15s ease;
+    }
+
+    .compare-toggle.active {
+      border-color: #245b8f;
+      background: linear-gradient(180deg, #ecf4ff 0%, #dcecff 100%);
+      box-shadow: 0 0 0 2px rgba(36, 91, 143, 0.08);
+    }
+
+    .compare-toggle.active span {
+      background: #245b8f;
+      transform: scale(1.05);
     }
 
     .facility-row-id {
@@ -151,20 +297,50 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
     }
 
     .facility-row-id strong {
-      color: #14345b;
+      color: #173357;
       font-size: 13px;
+      line-height: 1.2;
     }
 
     .facility-row-id span {
       color: #203247;
       font-size: 12px;
       font-weight: 600;
+      line-height: 1.2;
     }
 
     .facility-row-id small,
     .facility-row-top > small {
       color: #61758a;
       font-size: 11px;
+      line-height: 1.2;
+    }
+
+    .facility-row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      min-width: 0;
+      padding-left: 28px;
+    }
+
+    .facility-row-meta span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 18px;
+      border: 1px solid #dde7f2;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fbfdff 0%, #f1f6fb 100%);
+      color: #526477;
+      padding: 0 6px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .facility-row.active .facility-row-meta span {
+      border-color: #c9ede5;
+      background: linear-gradient(180deg, #f8fffd 0%, #eefcf7 100%);
+      color: #16524f;
     }
 
     .workspace-tabs button {
@@ -186,14 +362,19 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
 
     .workspace-panel {
       display: grid;
-      gap: 4px;
+      gap: 8px;
       min-width: 0;
     }
 
     .workspace-header {
       display: grid;
-      gap: 4px;
-      padding: 8px;
+      gap: 8px;
+      padding: 12px;
+      background:
+        radial-gradient(circle at top right, rgba(111, 210, 195, 0.22), transparent 28%),
+        radial-gradient(circle at top left, rgba(42, 102, 157, 0.08), transparent 30%),
+        linear-gradient(180deg, #ffffff 0%, #f5fbff 100%);
+      border-radius: 8px 8px 0 0;
     }
 
     .workspace-header-top {
@@ -206,12 +387,12 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
     .workspace-title {
       min-width: 0;
       display: grid;
-      gap: 3px;
+      gap: 4px;
     }
 
     .workspace-title strong {
       color: #18283a;
-      font-size: 18px;
+      font-size: 24px;
       line-height: 1.1;
     }
 
@@ -239,12 +420,12 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
     .status-pill {
       display: inline-flex;
       align-items: center;
-      min-height: 20px;
-      border: 1px solid #d7e1ee;
+      min-height: 22px;
+      border: 1px solid #d6e0ec;
       border-radius: 999px;
-      background: #fbfdff;
+      background: linear-gradient(180deg, #fbfdff 0%, #f3f8fc 100%);
       color: #526477;
-      padding: 0 7px;
+      padding: 0 8px;
       font-size: 10px;
       font-weight: 700;
     }
@@ -264,36 +445,213 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
     .workspace-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 6px;
+    }
+
+    .workspace-tabs button {
+      height: 28px;
+      border: 1px solid #d4e0ec;
+      border-radius: 7px;
+      background: linear-gradient(180deg, #ffffff 0%, #f3f7fb 100%);
+      color: #203247;
+      padding: 0 10px;
+      font: inherit;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      transition: border-color .15s ease, background .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+
+    .workspace-tabs button:hover {
+      border-color: #b8c8da;
+      background: #f8fbff;
+      transform: translateY(-1px);
     }
 
     .workspace-tabs button.active {
-      border-color: #6fd2c3;
-      background: #f0fcfa;
-      color: #124240;
+      border-color: #7adbc9;
+      background: linear-gradient(180deg, #effdfa 0%, #e4faf3 100%);
+      color: #114545;
+      box-shadow: 0 10px 18px rgba(58, 145, 132, 0.15);
+    }
+
+    .workspace-title-main {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .workspace-context {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: #61758a;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .workspace-context span {
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .workspace-subtitle {
+      color: #61758a;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .workspace-inline-summary {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .workspace-inline-chip {
+      min-width: 0;
+      min-height: 54px;
+      border: 1px solid #e1eaf4;
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(244,248,252,0.96) 100%);
+      padding: 8px 10px;
+      display: grid;
+      gap: 2px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .workspace-inline-chip span,
+    .workspace-inline-chip small {
+      color: #61758a;
+      font-size: 10px;
+      line-height: 1.25;
+    }
+
+    .workspace-inline-chip strong {
+      color: #203247;
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .workspace-inline-chip:nth-child(1) {
+      background: linear-gradient(180deg, rgba(242, 248, 255, 0.98) 0%, rgba(233, 244, 255, 0.98) 100%);
+      border-color: #d4e3f4;
+    }
+
+    .workspace-inline-chip:nth-child(2) {
+      background: linear-gradient(180deg, rgba(246, 252, 255, 0.98) 0%, rgba(236, 247, 255, 0.98) 100%);
+      border-color: #d6e8f7;
+    }
+
+    .workspace-inline-chip:nth-child(3) {
+      background: linear-gradient(180deg, rgba(244, 253, 250, 0.98) 0%, rgba(233, 249, 244, 0.98) 100%);
+      border-color: #d2e9df;
+    }
+
+    .workspace-inline-chip:nth-child(4) {
+      background: linear-gradient(180deg, rgba(241, 255, 250, 0.98) 0%, rgba(229, 250, 242, 0.98) 100%);
+      border-color: #caecd9;
+    }
+
+    .workspace-inline-chip:nth-child(5) {
+      background: linear-gradient(180deg, rgba(247, 245, 255, 0.98) 0%, rgba(238, 235, 255, 0.98) 100%);
+      border-color: #ddd6f7;
+    }
+
+    .workspace-hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .workspace-hero-note {
+      min-width: 0;
+      border: 1px solid #d7e1ee;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      padding: 10px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .workspace-hero-note strong {
+      color: #203247;
+      font-size: 13px;
+    }
+
+    .workspace-hero-note span,
+    .workspace-hero-note small {
+      color: #61758a;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .workspace-overline {
+      display: inline-flex;
+      align-items: center;
+      min-height: 20px;
+      padding: 0 8px;
+      border: 1px solid #d7e1ee;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fbfdff 0%, #f4f8fc 100%);
+      color: #526477;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+
+    .workspace-hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .workspace-hero-metric {
+      min-width: 0;
+      border: 1px solid #e7edf4;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #f9fbfe 100%);
+      padding: 10px;
+      display: grid;
+      gap: 3px;
+    }
+
+    .workspace-hero-metric span,
+    .workspace-hero-metric small {
+      color: #61758a;
+      font-size: 11px;
+    }
+
+    .workspace-hero-metric strong {
+      color: #18283a;
+      font-size: 22px;
+      line-height: 1;
     }
 
     .workspace-summary-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
-      padding: 0 8px 8px;
+      gap: 6px;
+      padding: 0 12px 12px;
     }
 
     .summary-tile,
     .definition-card,
     .program-card {
       min-width: 0;
-      border: 1px solid #e7edf4;
-      border-radius: 6px;
-      background: #fbfdff;
-      padding: 8px;
+      border: 1px solid #e1eaf4;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #f6faff 100%);
+      padding: 9px 10px;
     }
 
     .definition-form {
       display: grid;
       gap: 6px;
-      padding: 0 8px 8px;
+      padding: 0 12px 12px;
     }
 
     .definition-form-row {
@@ -319,8 +677,8 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
       width: 100%;
       height: 30px;
       border: 1px solid #d7e1ee;
-      border-radius: 5px;
-      background: #fff;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
       padding: 0 8px;
       font: inherit;
       color: #203247;
@@ -330,8 +688,8 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
       width: 100%;
       height: 30px;
       border: 1px solid #d7e1ee;
-      border-radius: 5px;
-      background: #fff;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
       padding: 0 8px;
       font: inherit;
       color: #203247;
@@ -346,8 +704,8 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
     .definition-form-row button {
       height: 30px;
       border: 1px solid #245b8f;
-      border-radius: 5px;
-      background: #245b8f;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #2a669d 0%, #245b8f 100%);
       color: #fff;
       padding: 0 10px;
       font: inherit;
@@ -363,8 +721,8 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
     .summary-tile {
       display: grid;
       gap: 3px;
-      padding: 7px 8px;
-      min-height: 58px;
+      padding: 8px 10px;
+      min-height: 64px;
     }
 
     .summary-tile span,
@@ -401,7 +759,7 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
     }
 
     .summary-tile-value strong {
-      font-size: 16px;
+      font-size: 19px;
       line-height: 1;
     }
 
@@ -411,16 +769,12 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
       white-space: nowrap;
     }
 
-    .company-grid-panel {
-      padding: 0 8px 8px;
-    }
-
     .company-grid-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 6px 8px;
+      padding: 8px 10px;
       border-bottom: 1px solid #e7edf4;
       color: #61758a;
       font-size: 11px;
@@ -441,10 +795,74 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
       border: 1px solid #d7e1ee;
       border-radius: 999px;
       padding: 0 7px;
-      background: #fbfdff;
+      background: linear-gradient(180deg, #fbfdff 0%, #f4f8fc 100%);
       color: #203247;
       font-size: 10px;
       font-weight: 700;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 8px;
+    }
+
+    .compare-card {
+      min-width: 0;
+      border: 1px solid #d7e1ee;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fbfdff 0%, #f7fbff 100%);
+      padding: 10px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .compare-card.selected {
+      border-color: #6fd2c3;
+      background: #f0fcfa;
+      box-shadow: inset 3px 0 0 #6fd2c3;
+    }
+
+    .compare-card-header {
+      display: grid;
+      gap: 2px;
+    }
+
+    .compare-card-header strong {
+      color: #203247;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .compare-card-header span,
+    .compare-card-header small,
+    .compare-metric span,
+    .compare-metric small {
+      color: #61758a;
+      font-size: 11px;
+    }
+
+    .compare-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .compare-metric {
+      min-width: 0;
+      border: 1px solid #e7edf4;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
+      padding: 6px 7px;
+      display: grid;
+      gap: 2px;
+    }
+
+    .compare-metric strong {
+      color: #203247;
+      font-size: 13px;
+      line-height: 1.1;
     }
 
     .company-overview-grid,
@@ -452,7 +870,7 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
-      padding: 0 8px 8px;
+      padding: 0 12px 12px;
     }
 
     .overview-grid {
@@ -500,10 +918,6 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
       grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     }
 
-    .company-row {
-      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, .8fr) minmax(0, .8fr) minmax(0, .8fr) minmax(0, .8fr) minmax(0, .8fr);
-    }
-
     .section-table-row strong,
     .section-table-row span,
     .section-table-row small {
@@ -519,7 +933,7 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
     }
 
     .workspace-section {
-      padding: 0 8px 8px;
+      padding: 0 12px 12px;
     }
 
     .workspace-section-grid {
@@ -528,18 +942,82 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
       gap: 6px;
     }
 
+    .definition-sections {
+      display: grid;
+      gap: 8px;
+      padding: 0 12px 12px;
+    }
+
+    .definition-section-card {
+      border: 1px solid #e1eaf4;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85);
+    }
+
+    .section-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 8px;
+      border-bottom: 1px solid #edf2f7;
+      padding-bottom: 8px;
+    }
+
+    .section-card-head strong {
+      color: #203247;
+      font-size: 13px;
+    }
+
+    .section-card-head small {
+      color: #61758a;
+      font-size: 11px;
+      text-align: right;
+    }
+
+    .field-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field-grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .field-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .stacked-action-bar {
+      border-top: 1px solid #e7edf4;
+      padding-top: 8px;
+    }
+
+    .section-intro {
+      padding: 8px 12px 10px;
+      color: #5f7490;
+      font-size: 11px;
+      line-height: 1.4;
+      border-bottom: 1px solid #eef2f7;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, rgba(244, 248, 252, 0.92) 0%, rgba(251, 253, 255, 0.92) 100%);
+    }
+
     .review-actions {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      padding: 0 8px 8px;
+      padding: 0 12px 12px;
     }
 
     .review-actions button {
       height: 28px;
       border: 1px solid #d7e1ee;
-      border-radius: 5px;
-      background: #fff;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f8fc 100%);
       color: #203247;
       padding: 0 10px;
       font: inherit;
@@ -549,14 +1027,14 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
 
     .review-actions button.primary {
       border-color: #245b8f;
-      background: #245b8f;
+      background: linear-gradient(180deg, #2a669d 0%, #245b8f 100%);
       color: #fff;
     }
 
     .readiness-list {
       display: grid;
       gap: 4px;
-      padding: 0 8px 8px;
+      padding: 0 12px 12px;
     }
 
     .readiness-item {
@@ -588,22 +1066,56 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
 
     .section-list div {
       display: grid;
-      gap: 2px;
-      border-bottom: 1px solid #e7edf4;
-      padding-bottom: 6px;
+      gap: 3px;
+      border: 1px solid #e4ebf4;
+      border-left-width: 4px;
+      border-radius: 8px;
+      padding: 9px 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.82);
+    }
+
+    .section-list div:nth-child(1) {
+      border-left-color: #4f83bf;
+      background: linear-gradient(180deg, #ffffff 0%, #f3f8ff 100%);
+    }
+
+    .section-list div:nth-child(2) {
+      border-left-color: #46a39f;
+      background: linear-gradient(180deg, #ffffff 0%, #f1fbfa 100%);
+    }
+
+    .section-list div:nth-child(3) {
+      border-left-color: #c7893f;
+      background: linear-gradient(180deg, #ffffff 0%, #fff8f0 100%);
+    }
+
+    .section-list div:nth-child(4) {
+      border-left-color: #7b69c6;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f2ff 100%);
     }
 
     .empty-state {
       padding: 20px 12px;
       color: #61758a;
       font-size: 11px;
+      border: 1px dashed #d6e0eb;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
     }
 
     @media (max-width: 900px) {
+      .shell-toolbar,
       .facility-layout,
+      .compare-grid,
+      .workspace-hero-grid,
+      .shell-summary-band,
+      .workspace-inline-summary,
       .company-overview-grid,
       .overview-grid,
       .workspace-summary-grid,
+      .field-grid.two,
+      .field-grid.three,
       .workspace-section-grid {
         grid-template-columns: 1fr;
       }
@@ -626,56 +1138,80 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
   `],
   template: `
     <section class="facility-management-shell">
-      <div class="toolbar">
-        <strong>Facility Management</strong>
-        <span>{{ filteredFacilities().length }} facilities · compare operations without extra hierarchy</span>
+      <div class="toolbar shell-toolbar">
+        <div class="shell-title">
+          <strong>Facility Management</strong>
+          <small>Flat facility administration for Company -> Facility -> Program. Select a site once, then configure definition, programs, intake, compliance, and lifecycle without extra hierarchy.</small>
+        </div>
+        <div class="shell-summary-band">
+          <article class="shell-summary-chip">
+            <span>Facilities</span>
+            <strong>{{ facilities.length }}</strong>
+            <small>{{ draftFacilitiesCount() }} draft</small>
+          </article>
+          <article class="shell-summary-chip">
+            <span>Programs</span>
+            <strong>{{ companyProgramsCount() }}</strong>
+            <small>enabled in company</small>
+          </article>
+          <article class="shell-summary-chip">
+            <span>Urgent work</span>
+            <strong>{{ urgentIssueCount() }}</strong>
+            <small>{{ totalOpenIssues() }} open at selected site</small>
+          </article>
+          <article class="shell-summary-chip">
+            <span>Capacity</span>
+            <strong>{{ utilizationPercent() }}%</strong>
+            <small>{{ activeParticipantsCount() }}/{{ currentFacility.capacity }} active</small>
+          </article>
+        </div>
       </div>
 
-      <div class="company-overview-grid">
-        <article class="summary-tile">
-          <div class="summary-tile-head"><span>Facilities</span></div>
-          <div class="summary-tile-value"><strong>{{ facilities.length }}</strong><small>{{ draftFacilitiesCount() }} draft</small></div>
-        </article>
-        <article class="summary-tile">
-          <div class="summary-tile-head"><span>Programs</span></div>
-          <div class="summary-tile-value"><strong>{{ companyProgramsCount() }}</strong><small>enabled in company</small></div>
-        </article>
-        <article class="summary-tile">
-          <div class="summary-tile-head"><span>Urgent work</span></div>
-          <div class="summary-tile-value"><strong>{{ urgentIssueCount() }}</strong><small>{{ totalOpenIssues() }} open at selected site</small></div>
-        </article>
-        <article class="summary-tile">
-          <div class="summary-tile-head"><span>Capacity</span></div>
-          <div class="summary-tile-value"><strong>{{ utilizationPercent() }}%</strong><small>{{ activeParticipantsCount() }}/{{ currentFacility.capacity }} active</small></div>
-        </article>
-      </div>
-
-      <article class="panel-card">
+      <article class="panel-card" *ngIf="selectedCompareFacilities().length > 0">
         <header class="panel-header">
-          <b>Company Overview</b>
+          <b>Compare Facilities</b>
           <span>{{ filteredFacilities().length }} visible facilities · {{ selectedCompareFacilities().length }} selected for compare</span>
         </header>
         <div class="company-grid-toolbar">
-          <span>Compare facilities by operating pressure, readiness, and enabled programs without exposing extra hierarchy.</span>
+          <span>Select up to three facilities from the left directory to compare pressure, readiness, and operating posture here.</span>
           <div class="compare-bar">
             <span class="compare-chip" *ngFor="let facility of selectedCompareFacilities()">{{ facility.code }} · {{ utilizationPercent(facility.id) }}%</span>
           </div>
         </div>
-        <div class="company-grid-panel">
-          <div class="section-table">
-            <div class="section-table-row company-row" *ngFor="let facility of filteredFacilities()">
-              <div class="field-stack">
-                <strong>{{ facility.name }}</strong>
-                <small>{{ facility.code }} · {{ facilityTypeLabel(facility.facilityType) }} · {{ organizationName(facility.organizationId) }}</small>
-              </div>
-              <small>{{ facility.enabledFacilityProgramIds.length }} programs</small>
-              <small>{{ activeParticipantsCount(facility.id) }}/{{ facility.capacity }}</small>
-              <small>{{ utilizationPercent(facility.id) }}%</small>
-              <small>{{ urgentIssueCount(facility.id) }} urgent</small>
-              <small>{{ totalOpenIssues(facility.id) }} open</small>
-              <small>{{ facility.lifecycleStatus | titlecase }}</small>
+        <div class="compare-grid">
+          <article
+            class="compare-card"
+            *ngFor="let facility of selectedCompareFacilities()"
+            [class.selected]="facility.id === currentFacility.id"
+          >
+            <div class="compare-card-header">
+              <strong>{{ facility.name }}</strong>
+              <span>{{ facility.code }} · {{ facilityTypeLabel(facility.facilityType) }}</span>
+              <small>{{ organizationName(facility.organizationId) }}</small>
             </div>
-          </div>
+            <div class="compare-metrics">
+              <div class="compare-metric">
+                <span>Programs</span>
+                <strong>{{ facility.enabledFacilityProgramIds.length }}</strong>
+                <small>enabled</small>
+              </div>
+              <div class="compare-metric">
+                <span>Capacity</span>
+                <strong>{{ utilizationPercent(facility.id) }}%</strong>
+                <small>{{ activeParticipantsCount(facility.id) }}/{{ facility.capacity }} active</small>
+              </div>
+              <div class="compare-metric">
+                <span>Urgent</span>
+                <strong>{{ urgentIssueCount(facility.id) }}</strong>
+                <small>open high-risk items</small>
+              </div>
+              <div class="compare-metric">
+                <span>Lifecycle</span>
+                <strong>{{ facility.lifecycleStatus | titlecase }}</strong>
+                <small>{{ facility.id === currentFacility.id ? 'current workspace' : 'compare only' }}</small>
+              </div>
+            </div>
+          </article>
         </div>
       </article>
 
@@ -683,7 +1219,7 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
         <article class="panel-card facility-list-panel">
           <header class="panel-header">
             <b>Facilities</b>
-            <span>Flat directory</span>
+            <span>Single directory</span>
           </header>
 
           <div class="facility-search">
@@ -707,26 +1243,42 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
               <option value="suspended">Suspended</option>
             </select>
           </div>
+          <div class="directory-caption">Select a facility to work in its configuration space. Use the compare toggles only when you want side-by-side comparison.</div>
 
           <div class="facility-list">
-            <button
+            <div
               *ngFor="let facility of filteredFacilities()"
-              type="button"
               class="facility-row"
+              role="button"
+              tabindex="0"
               [class.active]="facility.id === currentFacility.id"
               (click)="selectFacility(facility.id)"
+              (keydown.enter)="selectFacility(facility.id)"
+              (keydown.space)="selectFacility(facility.id); $event.preventDefault()"
             >
               <div class="facility-row-top">
-                <input class="row-select" type="checkbox" [checked]="isCompared(facility.id)" (click)="toggleCompare(facility.id, $event)" />
+                <button
+                  class="compare-toggle"
+                  type="button"
+                  [class.active]="isCompared(facility.id)"
+                  [attr.aria-pressed]="isCompared(facility.id)"
+                  [title]="isCompared(facility.id) ? 'Remove from compare' : 'Add to compare'"
+                  (click)="toggleCompare(facility.id, $event)"
+                ><span></span></button>
                 <div class="facility-row-id">
-                  <strong>{{ facility.code }}</strong>
-                  <span>{{ facility.name }}</span>
-                  <small>{{ facilityTypeLabel(facility.facilityType) }} · {{ organizationName(facility.organizationId) }} · {{ facility.enabledFacilityProgramIds.length }} programs · {{ urgentIssueCount(facility.id) }} urgent</small>
+                  <strong>{{ facility.name }}</strong>
+                  <span>{{ facility.code }} · {{ facilityTypeLabel(facility.facilityType) }}</span>
+                  <small>{{ organizationName(facility.organizationId) }} · {{ facility.enabledFacilityProgramIds.length }} programs · {{ urgentIssueCount(facility.id) }} urgent</small>
                 </div>
                 <small>{{ utilizationPercent(facility.id) }}%</small>
               </div>
+              <div class="facility-row-meta">
+                <span>{{ facility.lifecycleStatus | titlecase }}</span>
+                <span>{{ facility.regionTags[0] || 'No region tag' }}</span>
+                <span>{{ activeParticipantsCount(facility.id) }}/{{ facility.capacity }} active</span>
+              </div>
 
-            </button>
+            </div>
 
             <div *ngIf="filteredFacilities().length === 0" class="empty-state">
               No facilities match the current search.
@@ -739,9 +1291,17 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
             <div class="workspace-header">
               <div class="workspace-header-top">
                 <div class="workspace-title">
-                  <strong>{{ currentFacility.name }}</strong>
-                  <span>{{ currentFacility.code }} · {{ facilityTypeLabel(currentFacility.facilityType) }} · {{ organizationName(currentFacility.organizationId) }}</span>
-                  <small>{{ currentFacility.address || currentFacility.serviceAreaDescription || 'Facility definition is maintained at site level.' }}</small>
+                  <span class="workspace-overline">Facility Workspace</span>
+                  <div class="workspace-title-main">
+                    <strong>{{ currentFacility.name }}</strong>
+                    <span class="status-pill">{{ facilityTypeLabel(currentFacility.facilityType) }}</span>
+                  </div>
+                  <div class="workspace-context">
+                    <span>{{ currentFacility.code }}</span>
+                    <span>{{ organizationName(currentFacility.organizationId) }}</span>
+                    <span>{{ activeProgramWorkspaceLabel() }}</span>
+                  </div>
+                  <small class="workspace-subtitle">{{ currentFacility.address || currentFacility.serviceAreaDescription || 'Facility definition is maintained at site level.' }}</small>
                 </div>
 
                 <div class="workspace-status">
@@ -757,61 +1317,40 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
 
               <div class="workspace-tabs">
                 <button type="button" [class.active]="activeView === 'overview'" (click)="viewChange.emit('overview')">Overview</button>
-                <button type="button" [class.active]="activeView === 'definition'" (click)="viewChange.emit('definition')">Definition</button>
+                <button type="button" [class.active]="activeView === 'definition'" (click)="viewChange.emit('definition')">Setup</button>
                 <button type="button" [class.active]="activeView === 'programs'" (click)="viewChange.emit('programs')">Programs</button>
                 <button type="button" [class.active]="activeView === 'intake'" (click)="viewChange.emit('intake')">Intake Config</button>
                 <button type="button" [class.active]="activeView === 'compliance'" (click)="viewChange.emit('compliance')">Compliance</button>
                 <button type="button" [class.active]="activeView === 'review'" (click)="viewChange.emit('review')">Review</button>
               </div>
 
-            </div>
-
-            <div class="workspace-summary-grid">
-              <article class="summary-tile">
-                <div class="summary-tile-head">
+              <div class="workspace-inline-summary">
+                <article class="workspace-inline-chip">
                   <span>Programs</span>
-                </div>
-                <div class="summary-tile-value">
                   <strong>{{ programs.length }}</strong>
-                  <small>{{ activePacks() }} packs</small>
-                </div>
-              </article>
-              <article class="summary-tile">
-                <div class="summary-tile-head">
+                  <small>{{ activePacks() }} capability packs</small>
+                </article>
+                <article class="workspace-inline-chip">
+                  <span>Participants</span>
+                  <strong>{{ activeParticipantsCount() }}</strong>
+                  <small>{{ utilizationPercent() }}% utilization</small>
+                </article>
+                <article class="workspace-inline-chip">
                   <span>Template</span>
-                </div>
-                <div class="summary-tile-value">
                   <strong>{{ templateSetup?.status || 'draft' }}</strong>
-                  <small>facility scoped</small>
-                </div>
-              </article>
-              <article class="summary-tile">
-                <div class="summary-tile-head">
+                  <small>{{ templateSetup?.selectedTemplateId || currentFacility.templateInstallationId }}</small>
+                </article>
+                <article class="workspace-inline-chip">
                   <span>Intake</span>
-                </div>
-                <div class="summary-tile-value">
                   <strong>{{ intakeConfiguration?.moduleStatus || 'draft' }}</strong>
-                  <small>governance</small>
-                </div>
-              </article>
-              <article class="summary-tile">
-                <div class="summary-tile-head">
-                  <span>Security</span>
-                </div>
-                <div class="summary-tile-value">
-                  <strong>{{ access.allowed ? 'Scoped' : 'Restricted' }}</strong>
-                  <small>{{ access.allowed ? 'audited' : 'elevation needed' }}</small>
-                </div>
-              </article>
-              <article class="summary-tile">
-                <div class="summary-tile-head">
+                  <small>governed configuration</small>
+                </article>
+                <article class="workspace-inline-chip">
                   <span>Lifecycle</span>
-                </div>
-                <div class="summary-tile-value">
                   <strong>{{ currentFacility.lifecycleStatus | titlecase }}</strong>
-                  <small>{{ lifecycleHint() }}</small>
-                </div>
-              </article>
+                  <small>{{ access.allowed ? 'Scoped and audited' : 'Restricted access' }}</small>
+                </article>
+              </div>
             </div>
           </article>
 
@@ -820,6 +1359,7 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
               <b>Facility Overview</b>
               <span>Operational summary and setup posture</span>
             </header>
+            <div class="section-intro">This view is for quick operational understanding: ownership, hours, service capability, governed configuration state, and exception pressure before you move into detailed edits.</div>
             <div class="overview-grid">
               <div class="definition-card">
                 <span>Owning organization</span>
@@ -859,93 +1399,117 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
               <b>Facility Definition</b>
               <span>Identity and operating model</span>
             </header>
-            <div class="definition-form">
-              <div class="definition-form-row">
-                <div class="field-stack">
-                  <label for="facilityType">Facility Type</label>
-                  <select id="facilityType" [(ngModel)]="draftFacilityType" [disabled]="isFacilityTypeLocked()">
-                    <option *ngFor="let option of facilityTypeOptions" [ngValue]="option.code">{{ option.label }}</option>
-                  </select>
-                  <small>{{ isFacilityTypeLocked() ? 'Facility type is locked after initial definition. Changing it requires a controlled migration workflow.' : 'This controls template choices, intake shape, and facility-scoped operating rules.' }}</small>
+            <div class="section-intro">Define the site once and keep it tight: facility type, owning organization, location/service area, contact ownership, compliance identifiers, and operational capabilities. This page should feel administrative, not clinical.</div>
+            <div class="definition-sections">
+              <section class="definition-section-card">
+                <div class="section-card-head">
+                  <strong>Identity and ownership</strong>
+                  <small>Facility type governs template eligibility, program baseline, and intake behavior.</small>
                 </div>
-                <button type="button" (click)="saveFacilityType()" [disabled]="!canSaveFacilityType()">{{ isFacilityTypeLocked() ? 'Locked' : 'Save Type' }}</button>
-              </div>
-
-              <div class="workspace-section-grid">
-                <div class="field-stack">
-                  <label for="organizationId">Owning Organization</label>
-                  <select id="organizationId" [(ngModel)]="draftOrganizationId">
-                    <option *ngFor="let organization of organizations" [ngValue]="organization.id">{{ organization.dbaName || organization.legalName }}</option>
-                  </select>
+                <div class="definition-form-row">
+                  <div class="field-stack">
+                    <label for="facilityType">Facility Type</label>
+                    <select id="facilityType" [(ngModel)]="draftFacilityType" [disabled]="isFacilityTypeLocked()">
+                      <option *ngFor="let option of facilityTypeOptions" [ngValue]="option.code">{{ option.label }}</option>
+                    </select>
+                    <small>{{ isFacilityTypeLocked() ? 'Locked after initial draft confirmation. Any later change needs controlled migration.' : 'Choose once while the facility is still a first-time draft.' }}</small>
+                  </div>
+                  <button type="button" (click)="saveFacilityType()" [disabled]="!canSaveFacilityType()">{{ isFacilityTypeLocked() ? 'Locked' : 'Save Type' }}</button>
                 </div>
-                <div class="field-stack">
-                  <label for="primaryAdministrator">Primary Administrator</label>
-                  <input id="primaryAdministrator" [(ngModel)]="draftPrimaryAdministrator" />
-                </div>
-                <div class="field-stack">
-                  <label for="timeZone">Time Zone</label>
-                  <input id="timeZone" [(ngModel)]="draftTimeZone" />
-                </div>
-                <div class="field-stack">
-                  <label for="address">Address</label>
-                  <input id="address" [(ngModel)]="draftAddress" />
-                </div>
-                <div class="field-stack">
-                  <label for="serviceAreaDescription">Service Area</label>
-                  <input id="serviceAreaDescription" [(ngModel)]="draftServiceAreaDescription" />
-                </div>
-                <div class="field-stack">
-                  <label for="regionTags">Region Tags</label>
-                  <input id="regionTags" [(ngModel)]="draftRegionTags" placeholder="Comma separated" />
-                </div>
-                <div class="field-stack">
-                  <label for="goLiveDate">Go-Live Date</label>
-                  <input id="goLiveDate" [(ngModel)]="draftGoLiveDate" placeholder="YYYY-MM-DD" />
-                </div>
-                <div class="field-stack">
-                  <label for="capacity">Capacity</label>
-                  <input id="capacity" type="number" [(ngModel)]="draftCapacity" />
-                </div>
-                <div class="field-stack">
-                  <label for="operatingHours">Operating Hours</label>
-                  <input id="operatingHours" [(ngModel)]="draftOperatingHours" placeholder="Mon-Fri 08:00-17:00" />
-                </div>
-                <div class="field-stack">
-                  <label for="licenseNumber">License Number</label>
-                  <input id="licenseNumber" [(ngModel)]="draftLicenseNumber" />
-                </div>
-                <div class="field-stack">
-                  <label for="medicaidProviderId">Medicaid Provider ID</label>
-                  <input id="medicaidProviderId" [(ngModel)]="draftMedicaidProviderId" />
-                </div>
-                <div class="field-stack">
-                  <label for="npi">NPI</label>
-                  <input id="npi" [(ngModel)]="draftNpi" />
-                </div>
-                <div class="field-stack">
-                  <label for="accreditation">Accreditation</label>
-                  <input id="accreditation" [(ngModel)]="draftAccreditation" />
-                </div>
-                <div class="field-stack">
-                  <label for="localContactName">Local Contact</label>
-                  <input id="localContactName" [(ngModel)]="draftLocalContactName" />
-                </div>
-                <div class="field-stack">
-                  <label for="localContactPhone">Local Contact Phone</label>
-                  <input id="localContactPhone" [(ngModel)]="draftLocalContactPhone" />
-                </div>
-                <div class="field-stack">
-                  <label>Operational Capabilities</label>
-                  <div class="boolean-row">
-                    <label><input type="checkbox" [(ngModel)]="draftTransportationEnabled" /> Transportation</label>
-                    <label><input type="checkbox" [(ngModel)]="draftMedicationEnabled" /> Medication</label>
+                <div class="field-grid two">
+                  <div class="field-stack">
+                    <label for="organizationId">Owning Organization</label>
+                    <select id="organizationId" [(ngModel)]="draftOrganizationId">
+                      <option *ngFor="let organization of organizations" [ngValue]="organization.id">{{ organization.dbaName || organization.legalName }}</option>
+                    </select>
+                  </div>
+                  <div class="field-stack">
+                    <label for="primaryAdministrator">Primary Administrator</label>
+                    <input id="primaryAdministrator" [(ngModel)]="draftPrimaryAdministrator" />
+                  </div>
+                  <div class="field-stack">
+                    <label for="localContactName">Local Contact</label>
+                    <input id="localContactName" [(ngModel)]="draftLocalContactName" />
+                  </div>
+                  <div class="field-stack">
+                    <label for="localContactPhone">Local Contact Phone</label>
+                    <input id="localContactPhone" [(ngModel)]="draftLocalContactPhone" />
                   </div>
                 </div>
-              </div>
+              </section>
 
-              <div class="definition-form-row">
+              <section class="definition-section-card">
+                <div class="section-card-head">
+                  <strong>Location and operating model</strong>
+                  <small>Use building address for site-based facilities and service area for home/community models.</small>
+                </div>
+                <div class="field-grid three">
+                  <div class="field-stack">
+                    <label for="timeZone">Time Zone</label>
+                    <input id="timeZone" [(ngModel)]="draftTimeZone" />
+                  </div>
+                  <div class="field-stack">
+                    <label for="capacity">Capacity</label>
+                    <input id="capacity" type="number" [(ngModel)]="draftCapacity" />
+                  </div>
+                  <div class="field-stack">
+                    <label for="goLiveDate">Go-Live Date</label>
+                    <input id="goLiveDate" [(ngModel)]="draftGoLiveDate" placeholder="YYYY-MM-DD" />
+                  </div>
+                  <div class="field-stack">
+                    <label for="operatingHours">Operating Hours</label>
+                    <input id="operatingHours" [(ngModel)]="draftOperatingHours" placeholder="Mon-Fri 08:00-17:00" />
+                  </div>
+                  <div class="field-stack">
+                    <label for="address">Building Address</label>
+                    <input id="address" [(ngModel)]="draftAddress" />
+                  </div>
+                  <div class="field-stack">
+                    <label for="serviceAreaDescription">Service Area</label>
+                    <input id="serviceAreaDescription" [(ngModel)]="draftServiceAreaDescription" />
+                  </div>
+                  <div class="field-stack">
+                    <label for="regionTags">Region Tags</label>
+                    <input id="regionTags" [(ngModel)]="draftRegionTags" placeholder="Comma separated" />
+                  </div>
+                </div>
+              </section>
+
+              <section class="definition-section-card">
+                <div class="section-card-head">
+                  <strong>Capabilities and compliance</strong>
+                  <small>Optional identifiers stay separate from day-to-day operations but are still part of readiness.</small>
+                </div>
+                <div class="field-grid three">
+                  <div class="field-stack">
+                    <label for="licenseNumber">License Number</label>
+                    <input id="licenseNumber" [(ngModel)]="draftLicenseNumber" />
+                  </div>
+                  <div class="field-stack">
+                    <label for="medicaidProviderId">Medicaid Provider ID</label>
+                    <input id="medicaidProviderId" [(ngModel)]="draftMedicaidProviderId" />
+                  </div>
+                  <div class="field-stack">
+                    <label for="npi">NPI</label>
+                    <input id="npi" [(ngModel)]="draftNpi" />
+                  </div>
+                  <div class="field-stack">
+                    <label for="accreditation">Accreditation</label>
+                    <input id="accreditation" [(ngModel)]="draftAccreditation" />
+                  </div>
+                  <div class="field-stack">
+                    <label>Operational Capabilities</label>
+                    <div class="boolean-row">
+                      <label><input type="checkbox" [(ngModel)]="draftTransportationEnabled" /> Transportation</label>
+                      <label><input type="checkbox" [(ngModel)]="draftMedicationEnabled" /> Medication</label>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <div class="definition-form-row stacked-action-bar">
                 <div class="field-stack">
-                  <small>Identity, owning organization, hours, capacity, capabilities, and compliance master data save as draft and become stricter at review and activation.</small>
+                  <small>Draft save remains permissive. Review and activation apply stricter validation for organization, address or service area, program baseline, and governed configuration state.</small>
                 </div>
                 <button type="button" (click)="saveDefinition()" [disabled]="!canSaveDefinition()">Save Definition</button>
               </div>
@@ -954,9 +1518,10 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
 
           <article class="panel-card workspace-section" *ngIf="activeView === 'programs'">
             <header class="panel-header">
-              <b>Programs</b>
+              <b>Programs and Services</b>
               <span>{{ programs.length }} enabled programs · {{ programBaseline().required.length }} required by current facility type</span>
             </header>
+            <div class="section-intro">Programs are the enabled operating tracks inside this facility. The facility type determines the expected baseline, while each program carries its own packs, capacity posture, and template lineage.</div>
             <div class="definition-card" style="margin-bottom: 6px;">
               <strong>Facility baseline</strong>
               <span>{{ facilityTypeLabel(currentFacility.facilityType) }} · organization {{ organizationName(currentFacility.organizationId) }}</span>
@@ -981,6 +1546,7 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
               <b>Intake Configuration Summary</b>
               <span>Use the intake configuration bench below to define behavior</span>
             </header>
+            <div class="section-intro">This summary is the bridge between facility administration and runtime intake operations. The detailed editor below is where referral sources, evidence gates, movement rules, and publish readiness are governed.</div>
             <div class="section-list">
               <div *ngFor="let item of effectiveSummary()">
                 <strong>{{ item.title }}</strong>
@@ -994,6 +1560,7 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
               <b>Compliance and Regulatory</b>
               <span>Optional licensing and credential master data</span>
             </header>
+            <div class="section-intro">Keep the compliance master data isolated here so administrators can maintain identifiers and readiness without cluttering the operational workspace.</div>
             <div class="workspace-section-grid">
               <div class="definition-card">
                 <span>License number</span>
@@ -1027,6 +1594,7 @@ type FacilityWorkspaceView = 'overview' | 'definition' | 'programs' | 'intake' |
               <b>Review and Activation</b>
               <span>Draft -> Approved -> Active lifecycle control</span>
             </header>
+            <div class="section-intro">Review is the final administrative gate. The goal is simple: confirm the identity, baseline programs, template posture, and intake readiness before a facility becomes live for operations.</div>
             <div class="workspace-section-grid">
               <div class="definition-card">
                 <span>Current lifecycle</span>
@@ -1198,6 +1766,12 @@ export class FacilityManagementPanelComponent {
 
   activePacks(): number {
     return new Set(this.programs.flatMap((program) => program.capabilityPacks)).size;
+  }
+
+  activeProgramWorkspaceLabel(): string {
+    if (this.programs.length === 0) return 'No enabled program workspace';
+    if (this.programs.length === 1) return this.programs[0].name;
+    return `${this.programs[0].name} + ${this.programs.length - 1} more`;
   }
 
   isIntakeReady(): boolean {

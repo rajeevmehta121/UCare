@@ -9,6 +9,7 @@ import { AdminAccessPanelComponent } from './features/admin/admin-access-panel.c
 import { MorningBriefPanelComponent } from './features/analytics/morning-brief-panel.component';
 import { BillingWorkbenchPanelComponent } from './features/billing/billing-workbench-panel.component';
 import { FacilityManagementPanelComponent } from './features/company/facility-management-panel.component';
+import { FacilityOnboardingDraftPayload, FacilityOnboardingWizardComponent } from './features/company/facility-onboarding-wizard.component';
 import { SecureCommunicationsPanelComponent } from './features/communications/secure-communications-panel.component';
 import { TemplateSetupPanelComponent } from './features/configuration/template-setup-panel.component';
 import { CpControlPanelComponent } from './features/drafts/control-panel.component';
@@ -47,6 +48,7 @@ import { screenRoutes } from './screen-registry';
     AppTopbarComponent,
     BillingWorkbenchPanelComponent,
     FacilityManagementPanelComponent,
+    FacilityOnboardingWizardComponent,
     CpControlPanelComponent,
     CpDataGridComponent,
     CpDetailDrawerComponent,
@@ -80,6 +82,7 @@ export class App {
   readonly query = signal('');
   readonly selectedRecord = signal<Participant | OperationalRecord | WorkItem | Facility | TemplateRecord | DraftEnvelope | Record<string, unknown> | undefined>(undefined);
   readonly density = signal<'compact' | 'dense'>('compact');
+  readonly facilityOnboardingOpen = signal(false);
 
   readonly screens = screenRoutes;
 
@@ -124,7 +127,17 @@ export class App {
   readonly screenSpec = computed(() => findScreenOperationalSpec(this.activeScreen()));
   readonly specializedView = computed(() => this.workspace.specializedView(this.activeScreen(), this.records().filter((record): record is OperationalRecord => !!record && typeof record === 'object' && 'blockers' in record)));
   readonly pageFamilyItems = computed(() => this.workspace.pageFamilies(this.screenSpec()));
-  readonly templateSetup = computed(() => this.data.db().templateSetups.find((item) => item.tenantId === this.data.selectedTenantId()));
+  readonly templateSetup = computed(() =>
+    this.data.db().templateSetups.find((item) =>
+      item.tenantId === this.data.selectedTenantId()
+      && item.facilityId === this.data.currentFacility().id
+      && item.programId === this.currentProgram().id,
+    )
+    ?? this.data.db().templateSetups.find((item) =>
+      item.tenantId === this.data.selectedTenantId()
+      && item.facilityId === this.data.currentFacility().id,
+    ),
+  );
   readonly morningBrief = computed(() => this.data.db().morningBriefs.find((item) => item.tenantId === this.data.selectedTenantId()));
   readonly secureThreads = computed(() => this.data.db().secureThreads.filter((item) => item.tenantId === this.data.selectedTenantId()));
   readonly partnerRequests = computed(() => this.data.db().partnerRequests.filter((item) => item.tenantId === this.data.selectedTenantId()));
@@ -134,7 +147,11 @@ export class App {
   readonly billingWorkbench = computed(() => this.data.db().billingWorkbenches.find((item) => item.tenantId === this.data.selectedTenantId() && item.facilityId === this.data.currentFacility().id) ?? this.data.db().billingWorkbenches.find((item) => item.tenantId === this.data.selectedTenantId()));
   readonly intakeConfiguration = computed(() => this.data.intakeConfiguration());
   readonly tenantTemplates = computed(() => this.data.db().templates.filter((item) => item.tenantId === this.data.selectedTenantId()));
-  readonly currentProgram = computed(() => this.data.programs()[0] ?? this.data.db().programs[0]);
+  readonly currentProgram = computed(() =>
+    this.data.programs()[0]
+    ?? this.data.db().programs.find((item) => item.facilityId === this.data.currentFacility().id)
+    ?? this.data.db().programs[0],
+  );
   readonly isAuthRoute = computed(() => ['/login', '/forgot-password', '/register-company'].some((route) => this.currentUrl().startsWith(route)));
   readonly showShell = computed(() => !this.isAuthRoute() && this.auth.isAuthenticated());
 
@@ -167,6 +184,14 @@ export class App {
   selectCompanyFacility(facilityId: string): void {
     this.data.selectedFacilityId.set(facilityId);
     void this.navigateCompanyWorkspace(facilityId, this.companyFacilityView());
+  }
+
+  openCurrentFacilityIntakeWorkspace(): void {
+    this.selectedWorkflowRunId.set(undefined);
+    this.activeScreen.set('company');
+    this.companyFacilityView.set('intake');
+    this.closeDrawer();
+    void this.navigateCompanyWorkspace(this.data.selectedFacilityId(), 'intake');
   }
 
   updateCompanyFacilityType(facilityId: string, facilityType: string): void {
@@ -274,12 +299,21 @@ export class App {
 
   handlePrimaryAction(): void {
     if (this.activeScreen() === 'company') {
-      const facilityId = this.data.createFacilityDraft();
-      if (facilityId) {
-        this.companyFacilityView.set('definition');
-        void this.navigateCompanyWorkspace(facilityId, 'definition');
-      }
+      this.facilityOnboardingOpen.set(true);
       return;
+    }
+  }
+
+  closeFacilityOnboarding(): void {
+    this.facilityOnboardingOpen.set(false);
+  }
+
+  submitFacilityOnboarding(payload: FacilityOnboardingDraftPayload): void {
+    const facilityId = this.data.createFacilityDraftFromWizard(payload);
+    this.facilityOnboardingOpen.set(false);
+    if (facilityId) {
+      this.companyFacilityView.set('definition');
+      void this.navigateCompanyWorkspace(facilityId, 'definition');
     }
   }
 

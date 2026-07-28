@@ -16,9 +16,7 @@ import { Facility, Persona, Tenant } from '../../domain';
       <label class="select-label">
         User
         <select [ngModel]="selectedPersonaId" (ngModelChange)="personaChange.emit($event)">
-          <option *ngFor="let persona of personas" [value]="persona.id">
-            {{ persona.displayName }}{{ persona.demoOnly ? ' - DEMO ONLY' : '' }}
-          </option>
+          <option *ngFor="let persona of personas" [value]="persona.id">{{ persona.displayName }}</option>
         </select>
       </label>
       <label class="select-label">

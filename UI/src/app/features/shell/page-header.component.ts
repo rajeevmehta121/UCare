@@ -1,16 +1,13 @@
-import { NgIf } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'cp-page-header',
-  imports: [NgIf],
   template: `
     <section class="page-header">
       <div>
         <h1>{{ title }}</h1>
         <p>
           {{ tenantName }} · {{ facilityName }}
-          <span *ngIf="demoOnly" class="demo">DEMO ONLY - NOT A PRODUCTION ROLE</span>
         </p>
       </div>
       <div class="actions">

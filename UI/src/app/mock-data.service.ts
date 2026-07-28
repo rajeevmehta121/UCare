@@ -158,6 +158,73 @@ export class MockDataService {
         active: true,
       };
 
+      const typeLabel = this.lookup('facility-type').find((item) => item.code === facility.facilityType)?.label ?? facility.facilityType;
+      const preset = facilityTypePreset(facility.facilityType, typeLabel, facility.name, db.templates.filter((item) => item.tenantId === session.tenantId));
+      const templateSetup: TemplateSetupState = {
+        id: `setup-${facilityId}`,
+        tenantId: session.tenantId,
+        facilityId,
+        programId,
+        selectedTemplateId: '',
+        draftOrigin: 'blank',
+        draftVersion: 1,
+        importedAt: new Date().toISOString(),
+        importedBy: session.personaId,
+        answers: [
+          { code: 'service-lines', question: 'Which services should open on first publish?', answer: '', required: true },
+          { code: 'payer-model', question: 'What billing model should be installed?', answer: '', required: true },
+          { code: 'family-access', question: 'How much family portal access is allowed?', answer: '', required: true },
+          { code: 'intake-model', question: 'Which intake operating model applies?', answer: '', required: true },
+          { code: 'attestation-owner', question: 'Who attests to configuration accuracy?', answer: session.displayName, required: true },
+        ],
+        availablePacks: [...preset.availablePacks],
+        selectedPacks: [],
+        rolePreview: [
+          { role: 'Owner', permissionCount: session.permissions.length, visibleWorkspaces: ['Company', 'Configuration', 'Intake'], restrictedFields: ['Other tenant records'] },
+        ],
+        devicePreview: [
+          { device: 'Desktop', mode: 'D-Preferred setup and publish', enabledActions: ['Start blank draft', 'Import template', 'Publish'] },
+        ],
+        validationFindings: [
+          { code: 'required-answers', label: 'All guided questions answered', severity: 'normal', resolved: false },
+          { code: 'pack-conflict', label: 'No capability pack conflicts remain', severity: 'important', resolved: true },
+          { code: 'role-device-preview', label: 'Role and device previews are available', severity: 'important', resolved: true },
+        ],
+        status: 'draft',
+        effectiveSummary: [
+          'New tenant baseline started blank.',
+          'Import a template or configure locally before publish.',
+        ],
+      };
+
+      const intakeConfiguration: IntakeConfigurationState = {
+        id: `intake-${facilityId}`,
+        tenantId: session.tenantId,
+        facilityId,
+        facilityTypeLabel: typeLabel,
+        intakeTemplate: `${typeLabel} Blank Intake Draft`,
+        draftOrigin: 'blank',
+        draftVersion: 1,
+        importedAt: new Date().toISOString(),
+        importedBy: session.personaId,
+        moduleStatus: 'draft',
+        requiredSections: preset.requiredSections.map((item) => ({ ...item })),
+        referralChannels: preset.referralChannels.map((item) => ({ ...item, enabled: false })),
+        requiredDocuments: preset.requiredDocuments.map((item) => ({ ...item })),
+        duplicateRules: preset.duplicateRules.map((item) => ({ ...item })),
+        stagePolicies: preset.stagePolicies.map((item) => ({ ...item })),
+        routingBundles: preset.routingBundles.map((item) => ({ ...item })),
+        waitlistPolicy: { ...preset.waitlistPolicy },
+        enrollmentPolicy: { ...preset.enrollmentPolicy },
+        decisionAuthorities: preset.decisionAuthorities.map((item) => ({ ...item })),
+        simulationChecks: preset.simulationChecks.map((item) => ({ ...item })),
+        validationFindings: preset.validationFindings.map((item) => ({ ...item, resolved: false })),
+        effectiveSummary: [
+          'No intake sources are enabled yet.',
+          'Blank local draft is waiting for facility configuration.',
+        ],
+      };
+
       return {
         ...db,
         tenants: db.tenants.some((item) => item.id === session.tenantId)
@@ -166,6 +233,8 @@ export class MockDataService {
         organizations: db.organizations.some((item) => item.id === organizationId) ? db.organizations : [...db.organizations, organization],
         facilities: db.facilities.some((item) => item.id === facilityId) ? db.facilities : [...db.facilities, facility],
         programs: db.programs.some((item) => item.id === programId) ? db.programs : [...db.programs, program],
+        templateSetups: db.templateSetups.some((item) => item.id === templateSetup.id) ? db.templateSetups : [...db.templateSetups, templateSetup],
+        intakeConfigurations: db.intakeConfigurations.some((item) => item.id === intakeConfiguration.id) ? db.intakeConfigurations : [...db.intakeConfigurations, intakeConfiguration],
         personas: db.personas.some((item) => item.id === session.personaId)
           ? db.personas
           : [...db.personas, { id: session.personaId, displayName: session.displayName, tenantIds: [session.tenantId], defaultTenantId: session.tenantId, roleSummary: session.roleSummary, density: 'compact', demoOnly: session.demoOnly }],
@@ -297,14 +366,125 @@ export class MockDataService {
   }
 
   selectTemplate(templateId: string): void {
-    this.dbSignal.update((db) => ({
-      ...db,
-      templateSetups: db.templateSetups.map((setup) =>
-        setup.tenantId === this.selectedTenantId()
-          ? { ...setup, selectedTemplateId: templateId, status: 'draft' as const, publishedAt: undefined }
-          : setup,
-      ),
-    }));
+    this.importTemplateToCurrentFacility(templateId);
+  }
+
+  importTemplateToCurrentFacility(templateId: string): void {
+    this.dbSignal.update((db) => {
+      const facility = this.currentFacility();
+      const program = this.programs()[0];
+      if (!facility || !program) return db;
+
+      const template = db.templates.find((item) => item.id === templateId && item.tenantId === this.selectedTenantId());
+      const typeLabel = this.lookup('facility-type').find((item) => item.code === facility.facilityType)?.label ?? facility.facilityType;
+      const preset = facilityTypePreset(facility.facilityType, typeLabel, facility.name, db.templates.filter((item) => item.tenantId === facility.tenantId));
+      const at = new Date().toISOString();
+      const nextTemplateVersion = (this.currentTemplateSetupRecord(db)?.draftVersion ?? 0) + 1;
+      const nextIntakeVersion = (this.currentIntakeConfigurationRecord(db)?.draftVersion ?? 0) + 1;
+      const importedTemplateSetup = this.buildTemplateSetupDraft(
+        db,
+        facility,
+        program,
+        preset,
+        {
+          templateId,
+          templateName: template?.name ?? preset.intakeTemplate,
+          draftOrigin: 'template-import',
+          draftVersion: nextTemplateVersion,
+          importedAt: at,
+          importedBy: this.selectedPersonaId(),
+        },
+      );
+      const importedIntakeConfiguration = this.buildIntakeConfigurationDraft(
+        facility,
+        preset,
+        {
+          templateId,
+          templateName: template?.name ?? preset.intakeTemplate,
+          draftOrigin: 'template-import',
+          draftVersion: nextIntakeVersion,
+          importedAt: at,
+          importedBy: this.selectedPersonaId(),
+        },
+      );
+
+      return {
+        ...db,
+        templateSetups: db.templateSetups.map((setup) =>
+          setup.tenantId === facility.tenantId && setup.facilityId === facility.id && setup.programId === program.id
+            ? importedTemplateSetup
+            : setup,
+        ),
+        intakeConfigurations: db.intakeConfigurations.map((config) =>
+          config.tenantId === facility.tenantId && config.facilityId === facility.id
+            ? importedIntakeConfiguration
+            : config,
+        ),
+      };
+    });
+  }
+
+  startBlankTemplateDraft(): void {
+    this.dbSignal.update((db) => {
+      const facility = this.currentFacility();
+      const program = this.programs()[0];
+      if (!facility || !program) return db;
+
+      const typeLabel = this.lookup('facility-type').find((item) => item.code === facility.facilityType)?.label ?? facility.facilityType;
+      const preset = facilityTypePreset(facility.facilityType, typeLabel, facility.name, db.templates.filter((item) => item.tenantId === facility.tenantId));
+      const at = new Date().toISOString();
+      const nextTemplateVersion = (this.currentTemplateSetupRecord(db)?.draftVersion ?? 0) + 1;
+      const nextIntakeVersion = (this.currentIntakeConfigurationRecord(db)?.draftVersion ?? 0) + 1;
+      const blankTemplateSetup = this.buildTemplateSetupDraft(
+        db,
+        facility,
+        program,
+        {
+          ...preset,
+          selectedPacks: [],
+          intakeTemplate: `${typeLabel} Blank Intake Draft`,
+        },
+        {
+          templateId: '',
+          templateName: `${typeLabel} Blank Intake Draft`,
+          draftOrigin: 'blank',
+          draftVersion: nextTemplateVersion,
+          importedAt: at,
+          importedBy: this.selectedPersonaId(),
+        },
+      );
+      const blankIntakeConfiguration = this.buildIntakeConfigurationDraft(
+        facility,
+        {
+          ...preset,
+          selectedPacks: [],
+          referralChannels: preset.referralChannels.map((item) => ({ ...item, enabled: false })),
+          intakeTemplate: `${typeLabel} Blank Intake Draft`,
+        },
+        {
+          templateId: '',
+          templateName: `${typeLabel} Blank Intake Draft`,
+          draftOrigin: 'blank',
+          draftVersion: nextIntakeVersion,
+          importedAt: at,
+          importedBy: this.selectedPersonaId(),
+        },
+      );
+
+      return {
+        ...db,
+        templateSetups: db.templateSetups.map((setup) =>
+          setup.tenantId === facility.tenantId && setup.facilityId === facility.id && setup.programId === program.id
+            ? blankTemplateSetup
+            : setup,
+        ),
+        intakeConfigurations: db.intakeConfigurations.map((config) =>
+          config.tenantId === facility.tenantId && config.facilityId === facility.id
+            ? blankIntakeConfiguration
+            : config,
+        ),
+      };
+    });
   }
 
   updateTemplateAnswer(code: string, answer: string): void {
@@ -312,6 +492,8 @@ export class MockDataService {
       ...db,
       templateSetups: db.templateSetups.map((setup) =>
         setup.tenantId === this.selectedTenantId()
+          && setup.facilityId === this.selectedFacilityId()
+          && setup.programId === (this.programs()[0]?.id ?? setup.programId)
           ? { ...setup, answers: setup.answers.map((item) => (item.code === code ? { ...item, answer } : item)), status: 'draft' as const }
           : setup,
       ),
@@ -322,7 +504,11 @@ export class MockDataService {
     this.dbSignal.update((db) => ({
       ...db,
       templateSetups: db.templateSetups.map((setup) => {
-        if (setup.tenantId !== this.selectedTenantId()) return setup;
+        if (
+          setup.tenantId !== this.selectedTenantId()
+          || setup.facilityId !== this.selectedFacilityId()
+          || setup.programId !== (this.programs()[0]?.id ?? setup.programId)
+        ) return setup;
         const selectedPacks = setup.selectedPacks.includes(pack) ? setup.selectedPacks.filter((item) => item !== pack) : [...setup.selectedPacks, pack];
         return { ...setup, selectedPacks, status: 'draft' as const, publishedAt: undefined };
       }),
@@ -333,7 +519,11 @@ export class MockDataService {
     this.dbSignal.update((db) => ({
       ...db,
       templateSetups: db.templateSetups.map((setup) => {
-        if (setup.tenantId !== this.selectedTenantId()) return setup;
+        if (
+          setup.tenantId !== this.selectedTenantId()
+          || setup.facilityId !== this.selectedFacilityId()
+          || setup.programId !== (this.programs()[0]?.id ?? setup.programId)
+        ) return setup;
         const missingRequired = setup.answers.filter((answer) => answer.required && !answer.answer.trim()).map((answer) => answer.code);
         const hasConflict = setup.selectedPacks.includes('Transportation') && setup.selectedPacks.includes('Home EVV');
         return {
@@ -352,7 +542,11 @@ export class MockDataService {
 
   publishTemplateSetup(): void {
     this.dbSignal.update((db) => {
-      const setup = db.templateSetups.find((item) => item.tenantId === this.selectedTenantId());
+      const setup = db.templateSetups.find((item) =>
+        item.tenantId === this.selectedTenantId()
+        && item.facilityId === this.selectedFacilityId()
+        && item.programId === (this.programs()[0]?.id ?? item.programId),
+      );
       if (!setup || setup.status !== 'validated') return db;
       const at = new Date().toISOString();
       const effectiveSummary = [
@@ -366,7 +560,16 @@ export class MockDataService {
       return {
         ...db,
         templateSetups: db.templateSetups.map((item) =>
-          item.id === setup.id ? { ...item, status: 'published' as const, attestedBy: this.selectedPersonaId(), publishedAt: at, effectiveSummary } : item,
+          item.id === setup.id
+            ? {
+                ...item,
+                status: 'published' as const,
+                attestedBy: this.selectedPersonaId(),
+                publishedAt: at,
+                publishedVersion: setup.draftVersion,
+                effectiveSummary,
+              }
+            : item,
         ),
         auditEvents: [
           {
@@ -410,7 +613,7 @@ export class MockDataService {
     this.dbSignal.update((db) => ({
       ...db,
       intakeConfigurations: db.intakeConfigurations.map((config) =>
-        config.tenantId === this.selectedTenantId()
+        config.tenantId === this.selectedTenantId() && config.facilityId === this.selectedFacilityId()
           ? {
               ...config,
               moduleStatus: 'draft' as const,
@@ -426,7 +629,7 @@ export class MockDataService {
     this.dbSignal.update((db) => ({
       ...db,
       intakeConfigurations: db.intakeConfigurations.map((config) =>
-        config.tenantId === this.selectedTenantId()
+        config.tenantId === this.selectedTenantId() && config.facilityId === this.selectedFacilityId()
           ? {
               ...config,
               moduleStatus: 'draft' as const,
@@ -442,7 +645,7 @@ export class MockDataService {
     this.dbSignal.update((db) => ({
       ...db,
       intakeConfigurations: db.intakeConfigurations.map((config) =>
-        config.tenantId === this.selectedTenantId()
+        config.tenantId === this.selectedTenantId() && config.facilityId === this.selectedFacilityId()
           ? {
               ...config,
               moduleStatus: 'draft' as const,
@@ -458,7 +661,7 @@ export class MockDataService {
     this.dbSignal.update((db) => ({
       ...db,
       intakeConfigurations: db.intakeConfigurations.map((config) =>
-        config.tenantId === this.selectedTenantId()
+        config.tenantId === this.selectedTenantId() && config.facilityId === this.selectedFacilityId()
           ? {
               ...config,
               moduleStatus: 'draft' as const,
@@ -488,6 +691,8 @@ export class MockDataService {
             ? {
                 ...item,
                 moduleStatus: 'published' as const,
+                publishedAt: at,
+                publishedVersion: config.draftVersion,
                 effectiveSummary: [
                   ...item.effectiveSummary,
                   `Published by ${this.persona().displayName} on ${new Date(at).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}.`,
@@ -537,7 +742,7 @@ export class MockDataService {
     this.dbSignal.update((db) => ({
       ...db,
       intakeConfigurations: db.intakeConfigurations.map((config) => {
-        if (config.tenantId !== this.selectedTenantId()) return config;
+        if (config.tenantId !== this.selectedTenantId() || config.facilityId !== this.selectedFacilityId()) return config;
         const enabledChannels = config.referralChannels.filter((item) => item.enabled).length;
         const referralDocs = config.requiredDocuments.filter((item) => item.stage === 'referral' && item.required).length;
         const hardStops = config.duplicateRules.filter((item) => item.enabled && item.threshold === 'hard-stop').length;
@@ -586,6 +791,128 @@ export class MockDataService {
         };
       }),
     }));
+  }
+
+  private currentTemplateSetupRecord(db: MockDatabase): TemplateSetupState | undefined {
+    return db.templateSetups.find((item) =>
+      item.tenantId === this.selectedTenantId()
+      && item.facilityId === this.selectedFacilityId()
+      && item.programId === (this.programs()[0]?.id ?? item.programId),
+    );
+  }
+
+  private currentIntakeConfigurationRecord(db: MockDatabase): IntakeConfigurationState | undefined {
+    return db.intakeConfigurations.find((item) =>
+      item.tenantId === this.selectedTenantId()
+      && item.facilityId === this.selectedFacilityId(),
+    );
+  }
+
+  private buildTemplateSetupDraft(
+    db: MockDatabase,
+    facility: Facility,
+    program: FacilityProgram,
+    preset: ReturnType<typeof facilityTypePreset>,
+    options: {
+      templateId: string;
+      templateName: string;
+      draftOrigin: TemplateSetupState['draftOrigin'];
+      draftVersion: number;
+      importedAt: string;
+      importedBy: string;
+    },
+  ): TemplateSetupState {
+    const existing = db.templateSetups.find((item) => item.tenantId === facility.tenantId && item.facilityId === facility.id && item.programId === program.id);
+    return {
+      id: existing?.id ?? `setup-${facility.id}`,
+      tenantId: facility.tenantId,
+      facilityId: facility.id,
+      programId: program.id,
+      selectedTemplateId: options.templateId,
+      sourceTemplateId: options.templateId || undefined,
+      draftOrigin: options.draftOrigin,
+      draftVersion: options.draftVersion,
+      publishedVersion: existing?.publishedVersion,
+      importedAt: options.importedAt,
+      importedBy: options.importedBy,
+      answers: [
+        { code: 'service-lines', question: 'Which services should open on first publish?', answer: options.draftOrigin === 'blank' ? '' : preset.serviceLines, required: true },
+        { code: 'payer-model', question: 'What billing model should be installed?', answer: '', required: true },
+        { code: 'family-access', question: 'How much family portal access is allowed?', answer: '', required: true },
+        { code: 'intake-model', question: 'Which intake operating model applies?', answer: options.draftOrigin === 'blank' ? '' : preset.intakeModel, required: true },
+        { code: 'attestation-owner', question: 'Who attests to configuration accuracy?', answer: this.persona().displayName, required: true },
+      ],
+      availablePacks: [...preset.availablePacks],
+      selectedPacks: [...preset.selectedPacks],
+      rolePreview: existing?.rolePreview ?? [
+        { role: 'Facility Administrator', permissionCount: 28, visibleWorkspaces: ['Company', 'Programs', 'Intake', 'Compliance'], restrictedFields: ['Other tenant records'] },
+        { role: 'Program Administrator', permissionCount: 18, visibleWorkspaces: ['Programs', 'Intake', 'Scheduling'], restrictedFields: ['Global configuration', 'Tenant admin'] },
+      ],
+      devicePreview: existing?.devicePreview ?? [
+        { device: 'Desktop', mode: 'D-Preferred setup and publish', enabledActions: ['Validate baseline', 'Review packs', 'Publish'] },
+        { device: 'Tablet', mode: 'M-ViewApprove', enabledActions: ['Review readiness', 'Inspect effective values'] },
+        { device: 'Phone', mode: 'M-Simplified', enabledActions: ['View warnings', 'Approve attestation'] },
+      ],
+      validationFindings: [
+        { code: 'required-answers', label: 'All guided questions answered', severity: 'normal', resolved: false },
+        { code: 'pack-conflict', label: 'No capability pack conflicts remain', severity: 'important', resolved: true },
+        { code: 'role-device-preview', label: 'Role and device previews are available', severity: 'important', resolved: true },
+      ],
+      attestedBy: existing?.attestedBy,
+      publishedAt: existing?.publishedAt,
+      status: 'draft',
+      effectiveSummary: [
+        `${facility.name} now has a local ${options.draftOrigin === 'blank' ? 'blank' : 'template-derived'} draft.`,
+        options.templateName ? `Template source: ${options.templateName}.` : 'No server template is attached to this draft.',
+        `Draft version ${options.draftVersion} is isolated to ${program.name}.`,
+      ],
+    };
+  }
+
+  private buildIntakeConfigurationDraft(
+    facility: Facility,
+    preset: ReturnType<typeof facilityTypePreset>,
+    options: {
+      templateId: string;
+      templateName: string;
+      draftOrigin: IntakeConfigurationState['draftOrigin'];
+      draftVersion: number;
+      importedAt: string;
+      importedBy: string;
+    },
+  ): IntakeConfigurationState {
+    const typeLabel = this.lookup('facility-type').find((item) => item.code === facility.facilityType)?.label ?? facility.facilityType;
+    return {
+      id: `intake-${facility.id}`,
+      tenantId: facility.tenantId,
+      facilityId: facility.id,
+      facilityTypeLabel: typeLabel,
+      intakeTemplate: options.templateName,
+      sourceTemplateId: options.templateId || undefined,
+      draftOrigin: options.draftOrigin,
+      draftVersion: options.draftVersion,
+      importedAt: options.importedAt,
+      importedBy: options.importedBy,
+      publishedVersion: undefined,
+      publishedAt: undefined,
+      moduleStatus: 'draft',
+      requiredSections: preset.requiredSections.map((item) => ({ ...item })),
+      referralChannels: preset.referralChannels.map((item) => ({ ...item })),
+      requiredDocuments: preset.requiredDocuments.map((item) => ({ ...item })),
+      duplicateRules: preset.duplicateRules.map((item) => ({ ...item })),
+      stagePolicies: preset.stagePolicies.map((item) => ({ ...item })),
+      routingBundles: preset.routingBundles.map((item) => ({ ...item })),
+      waitlistPolicy: { ...preset.waitlistPolicy },
+      enrollmentPolicy: { ...preset.enrollmentPolicy },
+      decisionAuthorities: preset.decisionAuthorities.map((item) => ({ ...item })),
+      simulationChecks: preset.simulationChecks.map((item) => ({ ...item })),
+      validationFindings: preset.validationFindings.map((item) => ({ ...item, resolved: options.draftOrigin === 'blank' ? false : item.resolved })),
+      effectiveSummary: [
+        `${this.enabledChannelsForPreset(preset.referralChannels)} intake sources are staged for this local draft.`,
+        `${this.requiredDocumentsForPreset(preset.requiredDocuments)} evidence gates are configured before publish.`,
+        options.templateName ? `Lineage stays attached to ${options.templateName}.` : 'This intake draft is blank and facility-authored.',
+      ],
+    };
   }
 
   generateMorningBrief(): void {
@@ -1042,6 +1369,11 @@ export class MockDataService {
             ? {
                 ...item,
                 selectedTemplateId: preset.templateId ?? item.selectedTemplateId,
+                sourceTemplateId: preset.templateId ?? item.sourceTemplateId,
+                draftOrigin: 'template-import' as const,
+                draftVersion: (item.draftVersion ?? 0) + 1,
+                importedAt: new Date().toISOString(),
+                importedBy: this.selectedPersonaId(),
                 availablePacks: preset.availablePacks,
                 selectedPacks: preset.selectedPacks,
                 answers: item.answers.map((answer) =>
@@ -1067,6 +1399,11 @@ export class MockDataService {
                 ...item,
                 facilityTypeLabel: typeLabel,
                 intakeTemplate: preset.intakeTemplate,
+                sourceTemplateId: preset.templateId ?? item.sourceTemplateId,
+                draftOrigin: 'template-import' as const,
+                draftVersion: (item.draftVersion ?? 0) + 1,
+                importedAt: new Date().toISOString(),
+                importedBy: this.selectedPersonaId(),
                 moduleStatus: 'draft' as const,
                 requiredSections: preset.requiredSections,
                 referralChannels: preset.referralChannels,
@@ -1196,49 +1533,109 @@ export class MockDataService {
   }
 
   createFacilityDraft(): string | undefined {
+    const currentFacility = this.currentFacility();
+    return this.createFacilityDraftFromWizard({
+      name: `New ${this.lookup('facility-type').find((item) => item.code === currentFacility.facilityType)?.label ?? 'Facility'} Facility`,
+      facilityType: currentFacility.facilityType,
+      organizationId: currentFacility.organizationId,
+      address: currentFacility.address ?? '',
+      serviceAreaDescription: currentFacility.serviceAreaDescription ?? '',
+      regionTags: [...currentFacility.regionTags],
+      timeZone: currentFacility.timeZone,
+      capacity: Math.max(24, Math.round(currentFacility.capacity * 0.75)),
+      operatingHours: currentFacility.operatingHours ?? 'Mon-Fri 08:00-17:00',
+      primaryAdministrator: this.persona().displayName,
+      localContactName: this.persona().displayName,
+      localContactPhone: currentFacility.localContactPhone ?? '',
+      transportationEnabled: !!currentFacility.transportationEnabled,
+      medicationEnabled: !!currentFacility.medicationEnabled,
+      goLiveDate: new Date().toISOString().slice(0, 10),
+      serviceLines: `${this.lookup('facility-type').find((item) => item.code === currentFacility.facilityType)?.label ?? 'Facility'} core services`,
+      payerModel: 'Managed care with facility-scoped program overlays',
+      familyAccess: 'Standard family portal access',
+      intakeModel: `${this.lookup('facility-type').find((item) => item.code === currentFacility.facilityType)?.label ?? 'Facility'} intake with governed local review`,
+      intakeStartMode: 'template',
+      selectedTemplateId: '',
+      selectedTemplateName: '',
+    });
+  }
+
+  createFacilityDraftFromWizard(payload: {
+    name: string;
+    facilityType: string;
+    organizationId: string;
+    address: string;
+    serviceAreaDescription: string;
+    regionTags: string[];
+    timeZone: string;
+    capacity: number;
+    operatingHours: string;
+    primaryAdministrator: string;
+    localContactName: string;
+    localContactPhone: string;
+    transportationEnabled: boolean;
+    medicationEnabled: boolean;
+    goLiveDate: string;
+    serviceLines: string;
+    payerModel: string;
+    familyAccess: string;
+    intakeModel: string;
+    intakeStartMode: 'template' | 'blank';
+    selectedTemplateId: string;
+    selectedTemplateName: string;
+  }): string | undefined {
     let createdFacilityId: string | undefined;
 
     this.dbSignal.update((db) => {
       const tenant = db.tenants.find((item) => item.id === this.selectedTenantId());
-      const organization = db.organizations.find((item) => item.tenantId === this.selectedTenantId());
-      const currentFacility = db.facilities.find((item) => item.id === this.selectedFacilityId() && item.tenantId === this.selectedTenantId());
-      if (!tenant || !organization || !currentFacility) return db;
+      const organization = db.organizations.find((item) => item.id === payload.organizationId && item.tenantId === this.selectedTenantId() && item.active);
+      if (!tenant || !organization) return db;
 
       const existingFacilities = db.facilities.filter((item) => item.tenantId === tenant.id);
       const nextIndex = existingFacilities.length + 1;
       const code = `${tenant.code.slice(0, 3)}-${nextIndex.toString().padStart(2, '0')}`;
       const facilityId = `facility-${tenant.code.toLowerCase()}-${nextIndex.toString().padStart(2, '0')}`;
       const programId = `fp-${tenant.code.toLowerCase()}-${nextIndex.toString().padStart(2, '0')}-core`;
-      const typeCode = currentFacility.facilityType;
+      const typeCode = payload.facilityType;
       const typeLabel = db.lookupValues.find((item) => item.lookTypeId === 'lt-facility-type' && item.code === typeCode)?.label ?? typeCode;
-      const preset = facilityTypePreset(typeCode, typeLabel, `New ${typeLabel} Facility`, db.templates.filter((item) => item.tenantId === tenant.id));
-      const today = new Date().toISOString().slice(0, 10);
+      const preset = facilityTypePreset(typeCode, typeLabel, payload.name.trim(), db.templates.filter((item) => item.tenantId === tenant.id));
+      const selectedTemplate = payload.intakeStartMode === 'template'
+        ? db.templates.find((item) => item.id === payload.selectedTemplateId && item.tenantId === tenant.id && item.status === 'published')
+          ?? (preset.templateId ? db.templates.find((item) => item.id === preset.templateId && item.tenantId === tenant.id) : undefined)
+        : undefined;
+      const selectedPacks = selectedTemplate?.packs.length ? [...selectedTemplate.packs] : [...preset.selectedPacks];
+      const availablePacks = Array.from(new Set([...(preset.availablePacks ?? []), ...(selectedTemplate?.packs ?? [])]));
+      const selectedTemplateId = payload.intakeStartMode === 'template' ? (selectedTemplate?.id ?? preset.templateId ?? '') : '';
+      const selectedTemplateName = payload.intakeStartMode === 'template'
+        ? (selectedTemplate?.name ?? payload.selectedTemplateName.trim() ?? preset.intakeTemplate)
+        : `${typeLabel} Blank Intake Draft`;
+      const draftOrigin = payload.intakeStartMode === 'template' ? 'template-import' as const : 'blank' as const;
 
       const facility: Facility = {
         id: facilityId,
         tenantId: tenant.id,
         organizationId: organization.id,
-        name: `New ${typeLabel} Facility`,
+        name: payload.name.trim(),
         code,
         lifecycleStatus: 'draft',
         facilityType: typeCode,
-        primaryAdministrator: this.persona().displayName,
-        address: preset.address,
-        serviceAreaDescription: preset.serviceAreaDescription,
-        regionTags: [...currentFacility.regionTags],
-        timeZone: tenant.defaultTimeZone,
-        capacity: Math.max(24, Math.round(currentFacility.capacity * 0.75)),
+        primaryAdministrator: payload.primaryAdministrator.trim(),
+        address: payload.address.trim() || preset.address,
+        serviceAreaDescription: payload.serviceAreaDescription.trim() || preset.serviceAreaDescription,
+        regionTags: payload.regionTags.length ? payload.regionTags : [],
+        timeZone: payload.timeZone.trim() || tenant.defaultTimeZone,
+        capacity: Math.max(1, payload.capacity),
         active: true,
         licenseNumber: '',
         medicaidProviderId: '',
         npi: '',
         accreditation: '',
-        goLiveDate: today,
-        operatingHours: currentFacility.operatingHours ?? 'Mon-Fri 08:00-17:00',
-        localContactName: this.persona().displayName,
-        localContactPhone: currentFacility.localContactPhone ?? '',
-        transportationEnabled: currentFacility.transportationEnabled ?? false,
-        medicationEnabled: currentFacility.medicationEnabled ?? false,
+        goLiveDate: payload.goLiveDate.trim(),
+        operatingHours: payload.operatingHours.trim() || 'Mon-Fri 08:00-17:00',
+        localContactName: payload.localContactName.trim(),
+        localContactPhone: payload.localContactPhone.trim(),
+        transportationEnabled: payload.transportationEnabled,
+        medicationEnabled: payload.medicationEnabled,
         enabledFacilityProgramIds: [programId],
         templateInstallationId: `ti-${facilityId}`,
       };
@@ -1251,7 +1648,7 @@ export class MockDataService {
         name: `${typeLabel} Core Program`,
         programType: this.programTypeForFacilityType(typeCode),
         edition: this.editionForFacilityType(typeCode),
-        capabilityPacks: [...preset.selectedPacks],
+        capabilityPacks: selectedPacks,
         capacity: facility.capacity,
         active: true,
       };
@@ -1261,16 +1658,21 @@ export class MockDataService {
         tenantId: tenant.id,
         facilityId,
         programId,
-        selectedTemplateId: preset.templateId ?? (db.templates.find((item) => item.tenantId === tenant.id)?.id ?? ''),
+        selectedTemplateId,
+        sourceTemplateId: selectedTemplateId || undefined,
+        draftOrigin,
+        draftVersion: 1,
+        importedAt: draftOrigin === 'template-import' ? new Date().toISOString() : undefined,
+        importedBy: draftOrigin === 'template-import' ? this.selectedPersonaId() : undefined,
         answers: [
-          { code: 'service-lines', question: 'Which services should open on first publish?', answer: preset.serviceLines, required: true },
-          { code: 'payer-model', question: 'What billing model should be installed?', answer: '', required: true },
-          { code: 'family-access', question: 'How much family portal access is allowed?', answer: '', required: true },
-          { code: 'intake-model', question: 'Which intake operating model applies?', answer: preset.intakeModel, required: true },
-          { code: 'attestation-owner', question: 'Who attests to configuration accuracy?', answer: this.persona().displayName, required: true },
+          { code: 'service-lines', question: 'Which services should open on first publish?', answer: payload.serviceLines.trim() || preset.serviceLines, required: true },
+          { code: 'payer-model', question: 'What billing model should be installed?', answer: payload.payerModel.trim(), required: true },
+          { code: 'family-access', question: 'How much family portal access is allowed?', answer: payload.familyAccess.trim(), required: true },
+          { code: 'intake-model', question: 'Which intake operating model applies?', answer: payload.intakeModel.trim() || preset.intakeModel, required: true },
+          { code: 'attestation-owner', question: 'Who attests to configuration accuracy?', answer: payload.primaryAdministrator.trim(), required: true },
         ],
-        availablePacks: [...preset.availablePacks],
-        selectedPacks: [...preset.selectedPacks],
+        availablePacks,
+        selectedPacks,
         rolePreview: [
           { role: 'Facility Administrator', permissionCount: 28, visibleWorkspaces: ['Company', 'Programs', 'Intake', 'Compliance'], restrictedFields: ['Other tenant records'] },
           { role: 'Program Administrator', permissionCount: 18, visibleWorkspaces: ['Programs', 'Intake', 'Scheduling'], restrictedFields: ['Global configuration', 'Tenant admin'] },
@@ -1281,14 +1683,16 @@ export class MockDataService {
           { device: 'Phone', mode: 'M-Simplified', enabledActions: ['View warnings', 'Approve attestation'] },
         ],
         validationFindings: [
-          { code: 'required-answers', label: 'All guided questions answered', severity: 'normal', resolved: false },
+          { code: 'required-answers', label: 'All guided onboarding answers were captured.', severity: 'normal', resolved: true },
           { code: 'pack-conflict', label: 'No capability pack conflicts remain', severity: 'important', resolved: true },
           { code: 'role-device-preview', label: 'Role and device previews are available', severity: 'important', resolved: true },
         ],
         status: 'draft',
         effectiveSummary: [
-          `${typeLabel} baseline selected for ${facility.name}.`,
-          `${preset.selectedPacks.length} capability packs are preloaded for first-time setup.`,
+          draftOrigin === 'template-import'
+            ? `${selectedTemplateName} imported for ${facility.name}.`
+            : `${facility.name} starts with a facility-authored blank intake baseline.`,
+          `${selectedPacks.length} capability packs are preloaded for first-time setup.`,
           'Draft facility remains editable until definition is approved.',
         ],
       };
@@ -1298,7 +1702,12 @@ export class MockDataService {
         tenantId: tenant.id,
         facilityId,
         facilityTypeLabel: typeLabel,
-        intakeTemplate: preset.intakeTemplate,
+        intakeTemplate: selectedTemplateName,
+        sourceTemplateId: selectedTemplateId || undefined,
+        draftOrigin,
+        draftVersion: 1,
+        importedAt: draftOrigin === 'template-import' ? new Date().toISOString() : undefined,
+        importedBy: draftOrigin === 'template-import' ? this.selectedPersonaId() : undefined,
         moduleStatus: 'draft',
         requiredSections: preset.requiredSections,
         referralChannels: preset.referralChannels,
@@ -1314,7 +1723,9 @@ export class MockDataService {
         effectiveSummary: [
           `${this.enabledChannelsForPreset(preset.referralChannels)} intake sources are enabled for first-time setup.`,
           `${this.requiredDocumentsForPreset(preset.requiredDocuments)} evidence gates are required before approval.`,
-          `${preset.simulationChecks.length} governance checks are ready for validation.`,
+          draftOrigin === 'template-import'
+            ? `${selectedTemplateName} remains attached as the starting template lineage.`
+            : `${preset.simulationChecks.length} governance checks are ready for facility-authored validation.`,
         ],
       };
 
@@ -1336,7 +1747,7 @@ export class MockDataService {
             authority: this.persona().roleSummary,
             result: 'drafted' as const,
             at: new Date().toISOString(),
-            reason: `Draft facility ${facility.name} created for first-time definition.`,
+            reason: `Draft facility ${facility.name} created through guided onboarding with ${draftOrigin === 'template-import' ? selectedTemplateName : 'a blank intake baseline'}.`,
           },
           ...db.auditEvents,
         ],
@@ -1785,9 +2196,21 @@ function buildDatabase(): MockDatabase {
   const compliance = generateOperational('compliance', tenants, facilities, participants, 104, ['In calendar', 'Evidence due', 'Survey finding', 'Risk accepted', 'Attestation required']);
   const templates: TemplateRecord[] = [
     template('tpl-aba-multi', 'tenant-brightpath', 'Multi-location ABA Provider', ['Central Intake', 'Central Billing', 'Family Portal', 'Premium AI Voice', 'Advanced Analytics'], 94),
+    template('tpl-aba-rapid-start', 'tenant-brightpath', 'ABA Rapid Start Clinic', ['Central Intake', 'Family Portal', 'Assessment', 'Scheduler'], 92),
+    template('tpl-aba-school-community', 'tenant-brightpath', 'ABA School and Community Expansion', ['Central Intake', 'Family Portal', 'Mobile Workforce', 'Authorization'], 90),
+    template('tpl-aba-high-touch-family', 'tenant-brightpath', 'ABA High-Touch Family Coordination', ['Central Intake', 'Family Portal', 'Secure Communications', 'Advanced Analytics'], 88),
     template('tpl-adult-day-trans-med', 'tenant-sunrise', 'Adult Day with Transportation/Medication/Meals', ['Memory Support', 'Transportation', 'Medication', 'Family Portal', 'Partner Portal'], 91),
-    template('tpl-idd-residential', 'tenant-horizon', 'IDD Day, Residential, Community, and Supported Employment', ['Medication', 'Family Portal', 'Central Compliance', 'Shared Transportation'], 89),
+    template('tpl-adult-day-memory-lite', 'tenant-sunrise', 'Adult Day Memory Lite', ['Memory Support', 'Medication', 'Meals', 'Family Portal'], 93),
+    template('tpl-adult-day-full-campus', 'tenant-sunrise', 'Adult Day Full Campus Operations', ['Memory Support', 'Transportation', 'Medication', 'Meals', 'Partner Portal', 'Advanced Analytics'], 89),
     template('tpl-home-evv', 'tenant-sunrise', 'Home Care with EVV', ['Mobile Workforce', 'EVV', 'Family Portal'], 86),
+    template('tpl-home-discharge-fast-track', 'tenant-sunrise', 'Home Care Hospital Discharge Fast Track', ['Mobile Workforce', 'Authorization', 'Family Portal', 'Secure Communications'], 92),
+    template('tpl-home-dementia-support', 'tenant-sunrise', 'Dementia Home Support and Family Coordination', ['Mobile Workforce', 'Family Portal', 'Advanced Analytics', 'Authorization'], 87),
+    template('tpl-transport-rider-intake', 'tenant-sunrise', 'Transportation Rider Intake and Handoff', ['Transportation', 'Dispatch Console', 'Mobile Workforce'], 95),
+    template('tpl-transport-shared-fleet', 'tenant-sunrise', 'Shared Fleet and Overflow Coordination', ['Transportation', 'Dispatch Console', 'Partner Portal', 'Advanced Analytics'], 90),
+    template('tpl-idd-residential', 'tenant-horizon', 'IDD Day, Residential, Community, and Supported Employment', ['Medication', 'Family Portal', 'Central Compliance', 'Shared Transportation'], 89),
+    template('tpl-idd-group-home-governed', 'tenant-horizon', 'IDD Group Home Governed Intake', ['Medication', 'Family Portal', 'Central Compliance', 'Incident Governance'], 91),
+    template('tpl-idd-community-hub', 'tenant-horizon', 'IDD Employment and Community Hub', ['Family Portal', 'Transportation', 'Advanced Analytics', 'Services'], 90),
+    template('tpl-idd-residential-transition', 'tenant-horizon', 'Residential Transition and Placement', ['Medication', 'Family Portal', 'Secure Communications', 'Central Compliance'], 88),
   ];
   const templateSetups: TemplateSetupState[] = [
     {
@@ -1796,6 +2219,12 @@ function buildDatabase(): MockDatabase {
       facilityId: 'facility-sun-trenton',
       programId: 'fp-sun-trenton-day',
       selectedTemplateId: 'tpl-adult-day-trans-med',
+      sourceTemplateId: 'tpl-adult-day-trans-med',
+      draftOrigin: 'template-import',
+      draftVersion: 3,
+      publishedVersion: 2,
+      importedAt: '2026-07-21T09:10:00-04:00',
+      importedBy: 'user-raj-mehta',
       answers: [
         { code: 'service-lines', question: 'Which services should open on first publish?', answer: 'Adult day, memory support, transportation, medication pass, meals', required: true },
         { code: 'payer-model', question: 'What billing model should be installed?', answer: 'Managed care authorization with private-pay fallback', required: true },
@@ -1823,6 +2252,232 @@ function buildDatabase(): MockDatabase {
       status: 'validated',
       effectiveSummary: ['Draft inspector ready; publish will update facility/program workspace context.'],
     },
+    {
+      id: 'setup-sun-hamilton-day',
+      tenantId: 'tenant-sunrise',
+      facilityId: 'facility-sun-hamilton',
+      programId: 'fp-sun-hamilton-day',
+      selectedTemplateId: 'tpl-adult-day-memory-lite',
+      sourceTemplateId: 'tpl-adult-day-memory-lite',
+      draftOrigin: 'template-import',
+      draftVersion: 2,
+      publishedVersion: 1,
+      importedAt: '2026-07-22T08:40:00-04:00',
+      importedBy: 'user-raj-mehta',
+      answers: [
+        { code: 'service-lines', question: 'Which services should open on first publish?', answer: 'Adult day, memory support, medication oversight, meals', required: true },
+        { code: 'payer-model', question: 'What billing model should be installed?', answer: 'Managed care with county waiver overlays', required: true },
+        { code: 'family-access', question: 'How much family portal access is allowed?', answer: 'Attendance, meals, care-safe updates, forms, transport notices', required: true },
+        { code: 'intake-model', question: 'Which intake operating model applies?', answer: 'Adult day memory-lite intake with tighter nurse review', required: true },
+        { code: 'attestation-owner', question: 'Who attests to configuration accuracy?', answer: 'Raj Mehta', required: true },
+      ],
+      availablePacks: ['Memory Support', 'Transportation', 'Medication', 'Meals', 'Family Portal', 'Partner Portal', 'Advanced Analytics'],
+      selectedPacks: ['Memory Support', 'Medication', 'Meals', 'Family Portal'],
+      rolePreview: [
+        { role: 'Center Administrator', permissionCount: 29, visibleWorkspaces: ['Company', 'Intake', 'Daily Operations', 'Family'], restrictedFields: ['Other facility records'] },
+        { role: 'Nurse Reviewer', permissionCount: 14, visibleWorkspaces: ['Intake', 'Medication', 'Incidents'], restrictedFields: ['Billing release', 'Tenant settings'] },
+      ],
+      devicePreview: [
+        { device: 'Desktop', mode: 'D-Preferred setup and publish', enabledActions: ['Validate', 'Preview roles', 'Publish'] },
+        { device: 'Tablet', mode: 'M-ViewApprove', enabledActions: ['Review findings', 'Approve attestation'] },
+      ],
+      validationFindings: [
+        { code: 'required-answers', label: 'All guided questions answered', severity: 'normal', resolved: true },
+        { code: 'pack-conflict', label: 'Capability pack conflicts resolved', severity: 'important', resolved: true },
+        { code: 'role-device-preview', label: 'Role and device previews generated', severity: 'normal', resolved: true },
+      ],
+      status: 'published',
+      publishedAt: '2026-07-24T09:15:00-04:00',
+      effectiveSummary: ['Hamilton day center runs on the published memory-lite baseline with medication and meals governance.'],
+    },
+    {
+      id: 'setup-sun-home-care',
+      tenantId: 'tenant-sunrise',
+      facilityId: 'facility-sun-home',
+      programId: 'fp-sun-home-care',
+      selectedTemplateId: 'tpl-home-dementia-support',
+      sourceTemplateId: 'tpl-home-dementia-support',
+      draftOrigin: 'template-import',
+      draftVersion: 4,
+      publishedVersion: 3,
+      importedAt: '2026-07-21T11:30:00-04:00',
+      importedBy: 'user-raj-mehta',
+      answers: [
+        { code: 'service-lines', question: 'Which services should open on first publish?', answer: 'Home care, personal care, respite, dementia support', required: true },
+        { code: 'payer-model', question: 'What billing model should be installed?', answer: 'Authorization-first with private duty fallback', required: true },
+        { code: 'family-access', question: 'How much family portal access is allowed?', answer: 'Visits, EVV-safe status, forms, consent, secure messaging', required: true },
+        { code: 'intake-model', question: 'Which intake operating model applies?', answer: 'Discharge-driven home care intake with geography and caregiver match rules', required: true },
+        { code: 'attestation-owner', question: 'Who attests to configuration accuracy?', answer: 'Maria Lopez', required: true },
+      ],
+      availablePacks: ['Mobile Workforce', 'EVV', 'Family Portal', 'Authorization', 'Advanced Analytics', 'Secure Communications'],
+      selectedPacks: ['Mobile Workforce', 'Family Portal', 'Authorization', 'Advanced Analytics'],
+      rolePreview: [
+        { role: 'Home Care Administrator', permissionCount: 26, visibleWorkspaces: ['Company', 'Intake', 'Scheduling', 'Services'], restrictedFields: ['Other tenant records'] },
+        { role: 'Scheduler', permissionCount: 12, visibleWorkspaces: ['Intake', 'Scheduling'], restrictedFields: ['Compliance admin', 'Billing publish'] },
+      ],
+      devicePreview: [
+        { device: 'Desktop', mode: 'D-Preferred setup and publish', enabledActions: ['Validate baseline', 'Publish', 'Inspect lineage'] },
+        { device: 'Phone', mode: 'M-Simplified', enabledActions: ['Review findings', 'Approve attestation'] },
+      ],
+      validationFindings: [
+        { code: 'required-answers', label: 'All guided questions answered', severity: 'normal', resolved: true },
+        { code: 'pack-conflict', label: 'Capability pack conflicts resolved', severity: 'important', resolved: true },
+        { code: 'role-device-preview', label: 'Role and device previews generated', severity: 'normal', resolved: true },
+      ],
+      status: 'published',
+      publishedAt: '2026-07-25T08:25:00-04:00',
+      effectiveSummary: ['Sunrise home care uses the dementia-support baseline with family communication and authorization controls.'],
+    },
+    {
+      id: 'setup-sun-fleet',
+      tenantId: 'tenant-sunrise',
+      facilityId: 'facility-sun-depot',
+      programId: 'fp-sun-fleet',
+      selectedTemplateId: '',
+      draftOrigin: 'blank',
+      draftVersion: 2,
+      publishedVersion: 1,
+      importedAt: '2026-07-19T07:20:00-04:00',
+      importedBy: 'user-maria-lopez',
+      answers: [
+        { code: 'service-lines', question: 'Which services should open on first publish?', answer: 'Rider intake, route handoff, overflow dispatch, escort governance', required: true },
+        { code: 'payer-model', question: 'What billing model should be installed?', answer: 'Internal service and county trip cost allocation', required: true },
+        { code: 'family-access', question: 'How much family portal access is allowed?', answer: 'ETA, handoff status, route-change requests only', required: true },
+        { code: 'intake-model', question: 'Which intake operating model applies?', answer: 'Dispatch-led rider intake with authority and handoff validation', required: true },
+        { code: 'attestation-owner', question: 'Who attests to configuration accuracy?', answer: 'Maria Lopez', required: true },
+      ],
+      availablePacks: ['Transportation', 'Dispatch Console', 'Partner Portal', 'Mobile Workforce', 'Advanced Analytics'],
+      selectedPacks: ['Transportation', 'Dispatch Console', 'Mobile Workforce'],
+      rolePreview: [
+        { role: 'Dispatch Supervisor', permissionCount: 16, visibleWorkspaces: ['Company', 'Transport', 'Intake'], restrictedFields: ['Clinical narrative', 'Billing release'] },
+        { role: 'Driver', permissionCount: 6, visibleWorkspaces: ['Route Handoff'], restrictedFields: ['Intake governance', 'Compliance admin'] },
+      ],
+      devicePreview: [
+        { device: 'Desktop', mode: 'D-Preferred setup and publish', enabledActions: ['Validate rider intake', 'Publish', 'Review route-fit checks'] },
+        { device: 'Phone', mode: 'M-Full', enabledActions: ['Review handoff rules', 'Inspect route exceptions'] },
+      ],
+      validationFindings: [
+        { code: 'required-answers', label: 'All guided questions answered', severity: 'normal', resolved: true },
+        { code: 'pack-conflict', label: 'Capability pack conflicts resolved', severity: 'important', resolved: true },
+        { code: 'role-device-preview', label: 'Role and device previews generated', severity: 'normal', resolved: true },
+      ],
+      status: 'published',
+      publishedAt: '2026-07-23T14:10:00-04:00',
+      effectiveSummary: ['Sunrise fleet uses a blank-authored dispatch baseline tuned for rider intake and handoff control.'],
+    },
+    {
+      id: 'setup-bp-north-aba',
+      tenantId: 'tenant-brightpath',
+      facilityId: 'facility-bp-north',
+      programId: 'fp-bp-north-aba',
+      selectedTemplateId: 'tpl-aba-rapid-start',
+      sourceTemplateId: 'tpl-aba-rapid-start',
+      draftOrigin: 'template-import',
+      draftVersion: 3,
+      publishedVersion: 2,
+      importedAt: '2026-07-21T13:20:00-04:00',
+      importedBy: 'user-sarah-nguyen',
+      answers: [
+        { code: 'service-lines', question: 'Which services should open on first publish?', answer: 'ABA clinic therapy, parent training, diagnostic review', required: true },
+        { code: 'payer-model', question: 'What billing model should be installed?', answer: 'Commercial authorization with Medicaid secondary where applicable', required: true },
+        { code: 'family-access', question: 'How much family portal access is allowed?', answer: 'Forms, schedule, treatment-safe summaries, secure messages', required: true },
+        { code: 'intake-model', question: 'Which intake operating model applies?', answer: 'Rapid-start clinic ABA intake with family and provider referrals', required: true },
+        { code: 'attestation-owner', question: 'Who attests to configuration accuracy?', answer: 'Dr. Maya Patel', required: true },
+      ],
+      availablePacks: ['Central Intake', 'Central Billing', 'Family Portal', 'Assessment', 'Scheduler', 'Advanced Analytics'],
+      selectedPacks: ['Central Intake', 'Family Portal', 'Assessment', 'Scheduler'],
+      rolePreview: [
+        { role: 'Clinical Director', permissionCount: 24, visibleWorkspaces: ['Company', 'Intake', 'Plans', 'Billing'], restrictedFields: ['Other tenant records'] },
+        { role: 'ABA Intake Coordinator', permissionCount: 12, visibleWorkspaces: ['Intake', 'Scheduling'], restrictedFields: ['Clinical plan signoff', 'Config publish'] },
+      ],
+      devicePreview: [
+        { device: 'Desktop', mode: 'D-Preferred setup and publish', enabledActions: ['Validate clinic baseline', 'Publish', 'Preview queue impact'] },
+        { device: 'Tablet', mode: 'M-ViewApprove', enabledActions: ['Review readiness', 'Approve attestation'] },
+      ],
+      validationFindings: [
+        { code: 'required-answers', label: 'All guided questions answered', severity: 'normal', resolved: true },
+        { code: 'pack-conflict', label: 'Capability pack conflicts resolved', severity: 'important', resolved: true },
+        { code: 'role-device-preview', label: 'Role and device previews generated', severity: 'normal', resolved: true },
+      ],
+      status: 'validated',
+      effectiveSummary: ['North Brunswick clinic has a rapid-start ABA draft ready for final publish after operational signoff.'],
+    },
+    {
+      id: 'setup-bp-home-aba',
+      tenantId: 'tenant-brightpath',
+      facilityId: 'facility-bp-home',
+      programId: 'fp-bp-home-aba',
+      selectedTemplateId: 'tpl-aba-school-community',
+      sourceTemplateId: 'tpl-aba-school-community',
+      draftOrigin: 'template-import',
+      draftVersion: 2,
+      publishedVersion: 1,
+      importedAt: '2026-07-20T10:45:00-04:00',
+      importedBy: 'user-sarah-nguyen',
+      answers: [
+        { code: 'service-lines', question: 'Which services should open on first publish?', answer: 'Home ABA, school ABA, community sessions', required: true },
+        { code: 'payer-model', question: 'What billing model should be installed?', answer: 'Authorization with community travel overlays', required: true },
+        { code: 'family-access', question: 'How much family portal access is allowed?', answer: 'Visit status, forms, secure messages, school-safe updates', required: true },
+        { code: 'intake-model', question: 'Which intake operating model applies?', answer: 'Home and community ABA with geography and school coordination', required: true },
+        { code: 'attestation-owner', question: 'Who attests to configuration accuracy?', answer: 'Dr. Maya Patel', required: true },
+      ],
+      availablePacks: ['Central Intake', 'Family Portal', 'Mobile Workforce', 'Authorization', 'Advanced Analytics'],
+      selectedPacks: ['Central Intake', 'Family Portal', 'Mobile Workforce', 'Authorization'],
+      rolePreview: [
+        { role: 'Community Intake Reviewer', permissionCount: 14, visibleWorkspaces: ['Company', 'Intake', 'Scheduling'], restrictedFields: ['Billing publish', 'Global config'] },
+        { role: 'Operations Lead', permissionCount: 18, visibleWorkspaces: ['Intake', 'Scheduling', 'Services'], restrictedFields: ['Other facility records'] },
+      ],
+      devicePreview: [
+        { device: 'Desktop', mode: 'D-Preferred setup and publish', enabledActions: ['Validate geography rules', 'Review EVV-safe configuration', 'Publish'] },
+        { device: 'Phone', mode: 'M-Simplified', enabledActions: ['Review findings', 'Inspect travel constraints'] },
+      ],
+      validationFindings: [
+        { code: 'required-answers', label: 'All guided questions answered', severity: 'normal', resolved: true },
+        { code: 'pack-conflict', label: 'Capability pack conflicts resolved', severity: 'important', resolved: true },
+        { code: 'role-device-preview', label: 'Role and device previews generated', severity: 'normal', resolved: true },
+      ],
+      status: 'published',
+      publishedAt: '2026-07-24T16:40:00-04:00',
+      effectiveSummary: ['BrightPath home/community operations run on the school-community ABA baseline.'],
+    },
+    {
+      id: 'setup-hor-maple-res',
+      tenantId: 'tenant-horizon',
+      facilityId: 'facility-hor-maple',
+      programId: 'fp-hor-maple-res',
+      selectedTemplateId: 'tpl-idd-group-home-governed',
+      sourceTemplateId: 'tpl-idd-group-home-governed',
+      draftOrigin: 'template-import',
+      draftVersion: 2,
+      publishedVersion: 1,
+      importedAt: '2026-07-20T09:05:00-04:00',
+      importedBy: 'user-james-carter',
+      answers: [
+        { code: 'service-lines', question: 'Which services should open on first publish?', answer: 'Residential habilitation, transport support, guardian approvals', required: true },
+        { code: 'payer-model', question: 'What billing model should be installed?', answer: 'Waiver and residential support services', required: true },
+        { code: 'family-access', question: 'How much family portal access is allowed?', answer: 'Visits, approved updates, forms, secure messages', required: true },
+        { code: 'intake-model', question: 'Which intake operating model applies?', answer: 'Governed residential placement with household-fit review', required: true },
+        { code: 'attestation-owner', question: 'Who attests to configuration accuracy?', answer: 'James Carter', required: true },
+      ],
+      availablePacks: ['Medication', 'Family Portal', 'Central Compliance', 'Incident Governance', 'Shared Transportation'],
+      selectedPacks: ['Medication', 'Family Portal', 'Central Compliance', 'Incident Governance'],
+      rolePreview: [
+        { role: 'Residential Administrator', permissionCount: 22, visibleWorkspaces: ['Company', 'Intake', 'Compliance', 'Incidents'], restrictedFields: ['Other tenant records'] },
+        { role: 'IDD Intake Coordinator', permissionCount: 11, visibleWorkspaces: ['Intake', 'Documents'], restrictedFields: ['Config publish', 'Billing admin'] },
+      ],
+      devicePreview: [
+        { device: 'Desktop', mode: 'D-Preferred setup and publish', enabledActions: ['Validate placement governance', 'Publish', 'Inspect authority map'] },
+        { device: 'Tablet', mode: 'M-ViewApprove', enabledActions: ['Review findings', 'Approve attestation'] },
+      ],
+      validationFindings: [
+        { code: 'required-answers', label: 'All guided questions answered', severity: 'normal', resolved: true },
+        { code: 'pack-conflict', label: 'Capability pack conflicts resolved', severity: 'important', resolved: true },
+        { code: 'role-device-preview', label: 'Role and device previews generated', severity: 'normal', resolved: true },
+      ],
+      status: 'published',
+      publishedAt: '2026-07-24T12:10:00-04:00',
+      effectiveSummary: ['Maple Grove Residence uses the governed group-home baseline with residential authority and compliance controls.'],
+    },
   ];
   const intakeConfigurations: IntakeConfigurationState[] = [
     {
@@ -1831,6 +2486,13 @@ function buildDatabase(): MockDatabase {
       facilityId: 'facility-sun-trenton',
       facilityTypeLabel: 'Adult day center',
       intakeTemplate: 'Adult Day with Transportation, Medication, Meals, and Memory Support',
+      sourceTemplateId: 'tpl-adult-day-trans-med',
+      draftOrigin: 'template-import',
+      draftVersion: 4,
+      publishedVersion: 3,
+      publishedAt: '2026-07-23T07:45:00-04:00',
+      importedAt: '2026-07-21T09:15:00-04:00',
+      importedBy: 'user-raj-mehta',
       moduleStatus: 'validated',
       requiredSections: [
         { id: 'sun-intake-sec-person', label: 'Person and family contacts', required: true, applicability: 'All adult day enrollments' },
@@ -1902,6 +2564,11 @@ function buildDatabase(): MockDatabase {
       facilityId: 'facility-bp-north',
       facilityTypeLabel: 'ABA clinic',
       intakeTemplate: 'Multi-location ABA Provider',
+      sourceTemplateId: 'tpl-aba-multi',
+      draftOrigin: 'template-import',
+      draftVersion: 2,
+      importedAt: '2026-07-20T13:20:00-04:00',
+      importedBy: 'user-sarah-nguyen',
       moduleStatus: 'draft',
       requiredSections: [
         { id: 'bp-intake-sec-person', label: 'Person and guardian identity', required: true, applicability: 'All ABA referrals' },
@@ -1965,6 +2632,13 @@ function buildDatabase(): MockDatabase {
       facilityId: 'facility-bp-home',
       facilityTypeLabel: 'Home/community service-area facility',
       intakeTemplate: 'ABA Home, School, and Community Intake',
+      sourceTemplateId: 'tpl-aba-multi',
+      draftOrigin: 'template-import',
+      draftVersion: 2,
+      publishedVersion: 1,
+      publishedAt: '2026-07-22T16:00:00-04:00',
+      importedAt: '2026-07-19T10:40:00-04:00',
+      importedBy: 'user-sarah-nguyen',
       moduleStatus: 'validated',
       requiredSections: [
         { id: 'bp-home-sec-service-area', label: 'Service area and geography', required: true, applicability: 'Home/community matching and travel' },
@@ -2023,6 +2697,13 @@ function buildDatabase(): MockDatabase {
       facilityId: 'facility-sun-home',
       facilityTypeLabel: 'Home/community service-area facility',
       intakeTemplate: 'Home Care, Personal Care, and Dementia Home Support Intake',
+      sourceTemplateId: 'tpl-home-evv',
+      draftOrigin: 'template-import',
+      draftVersion: 3,
+      publishedVersion: 2,
+      publishedAt: '2026-07-23T06:30:00-04:00',
+      importedAt: '2026-07-20T11:30:00-04:00',
+      importedBy: 'user-raj-mehta',
       moduleStatus: 'validated',
       requiredSections: [
         { id: 'sun-home-sec-visit', label: 'Visit pattern and consumer-directed settings', required: true, applicability: 'Home care and respite scheduling' },
@@ -2082,6 +2763,12 @@ function buildDatabase(): MockDatabase {
       facilityId: 'facility-sun-depot',
       facilityTypeLabel: 'Transportation depot/shared fleet',
       intakeTemplate: 'Transportation-Only Rider Intake and Handoff Profile',
+      draftOrigin: 'blank',
+      draftVersion: 2,
+      publishedVersion: 1,
+      publishedAt: '2026-07-18T15:10:00-04:00',
+      importedAt: '2026-07-18T09:20:00-04:00',
+      importedBy: 'user-maria-lopez',
       moduleStatus: 'validated',
       requiredSections: [
         { id: 'sun-depot-sec-rider', label: 'Rider transportation profile', required: true, applicability: 'Pickup windows, mobility, escort, ride-time constraints' },
@@ -2133,6 +2820,13 @@ function buildDatabase(): MockDatabase {
       facilityId: 'facility-hor-maple',
       facilityTypeLabel: 'Group home / residential',
       intakeTemplate: 'IDD Residential and Community Intake',
+      sourceTemplateId: 'tpl-idd-residential',
+      draftOrigin: 'template-import',
+      draftVersion: 2,
+      publishedVersion: 1,
+      publishedAt: '2026-07-22T14:15:00-04:00',
+      importedAt: '2026-07-19T08:10:00-04:00',
+      importedBy: 'user-james-carter',
       moduleStatus: 'validated',
       requiredSections: [
         { id: 'hor-res-sec-person', label: 'Person-centered outcomes and support needs', required: true, applicability: 'IDD and residential placements' },

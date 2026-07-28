@@ -148,7 +148,9 @@
         [facility]="data.currentFacility()"
         [program]="currentProgram()"
         [access]="accessDecision()"
-        (selectTemplate)="data.selectTemplate($event)"
+        (importTemplate)="data.importTemplateToCurrentFacility($event)"
+        (startBlankDraft)="data.startBlankTemplateDraft()"
+        (openIntakeWorkspace)="openCurrentFacilityIntakeWorkspace()"
         (answerChange)="data.updateTemplateAnswer($event.code, $event.answer)"
         (togglePack)="data.toggleTemplatePack($event)"
         (validate)="data.validateTemplateSetup()"
@@ -278,6 +280,20 @@
     [offline]="data.offline()"
     [primaryAction]="isWorkItem(record) ? record.action : primaryAction()"
     (close)="closeDrawer()"
+  />
+  <cp-facility-onboarding-wizard
+    *ngIf="facilityOnboardingOpen()"
+    [tenantCode]="data.tenant().code"
+    [organizations]="tenantOrganizations()"
+    [facilityTypeOptions]="facilityTypeOptions()"
+    [templates]="tenantTemplates()"
+    [currentUserName]="data.persona().displayName"
+    [defaultTimeZone]="data.tenant().defaultTimeZone"
+    [suggestedRegionTags]="data.currentFacility().regionTags"
+    [existingFacilityCount]="data.facilities().length"
+    [today]="'2026-07-28'"
+    (close)="closeFacilityOnboarding()"
+    (create)="submitFacilityOnboarding($event)"
   />
   <router-outlet />
 </div>
